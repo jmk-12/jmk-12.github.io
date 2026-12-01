@@ -43,8 +43,8 @@ title: 홈
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 <script>
-  // Apps Script 웹 앱 주소 (배포 후 여기에 붙여 넣기)
-  const BRIEFING_URL = '';
+  // Apps Script 웹 앱 주소
+  const BRIEFING_URL = 'https://script.google.com/macros/s/AKfycbxRps25hupKvBxl6IMGlSXo_YVkCj7fwmhkClKPnTzKFfMEPyn7-tQDZNUZt0pOWr9TGg/exec';
 
   (function () {
     const body = document.getElementById('briefing-body');
