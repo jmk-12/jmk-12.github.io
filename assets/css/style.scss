@@ -1,0 +1,23 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* 본문을 브라우저 좌우 폭에 맞게 넓힘 */
+.main-content {
+  max-width: none;
+  padding: 2rem 4rem;
+}
+
+/* 표도 화면 폭을 꽉 채우도록 */
+.main-content table {
+  display: table;
+  width: 100%;
+}
+
+/* 좁은 화면(휴대폰)에서는 여백을 줄임 */
+@media screen and (max-width: 42em) {
+  .main-content {
+    padding: 2rem 1rem;
+  }
+}
