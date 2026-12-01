@@ -16,7 +16,7 @@ title: 지난 브리핑 보기
     <strong id="archive-title">📰 데일리 브리핑</strong>
     <span id="briefing-date"></span>
   </div>
-  <div id="archive-body">왜쪽에서 날짜를 고르세요.</div>
+  <div id="archive-body">왼쪽에서 날짜를 고르세요.</div>
 </article>
 
 </div>
