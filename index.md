@@ -10,6 +10,7 @@ title: 홈
     <span id="briefing-date"></span>
   </div>
   <div id="briefing-body">브리핑을 불러오는 중입니다…</div>
+  <a class="briefing-more" href="briefings.html">지난 브리핑 보기 →</a>
 </aside>
 
 <div class="home-main" markdown="1">
@@ -49,11 +50,6 @@ title: 홈
   (function () {
     const body = document.getElementById('briefing-body');
     const dateEl = document.getElementById('briefing-date');
-
-    if (!BRIEFING_URL) {
-      body.textContent = '브리핑 연결 준비 중입니다.';
-      return;
-    }
 
     fetch(BRIEFING_URL)
       .then(function (res) { return res.json(); })

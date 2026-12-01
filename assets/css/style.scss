@@ -65,14 +65,90 @@
   padding-left: 1.1rem;
 }
 
-/* 화면이 좁으면(태블릿·휴대폰) 브리핑을 본문 위로 */
+.briefing-more {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #dce6f0;
+  text-align: right;
+  font-weight: bold;
+}
+
+/* ===== 지난 브리핑 보기: 왼쪽 날짜 목록 / 오른쪽 내용 ===== */
+.archive-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.archive-list {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid #dce6f0;
+  border-radius: 10px;
+}
+
+.archive-list-head {
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  color: #155799;
+  border-bottom: 1px solid #dce6f0;
+}
+
+.archive-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-list li {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eef2f5;
+}
+
+.archive-list li:hover {
+  background: #f3f6f6;
+}
+
+.archive-list li.active {
+  background: #155799;
+  color: #fff;
+}
+
+.archive-list li.archive-empty {
+  cursor: default;
+  color: #819198;
+}
+
+.archive-view {
+  position: static;
+  max-height: none;
+}
+
+/* 화면이 좁으면(태블릿·휴대폰) 세로로 쌓기 */
 @media screen and (max-width: 64em) {
-  .home-grid {
+  .home-grid,
+  .archive-grid {
     grid-template-columns: 1fr;
   }
-  .briefing-panel {
+  .briefing-panel,
+  .archive-list {
     position: static;
+  }
+  .briefing-panel {
     max-height: 28rem;
+  }
+  .archive-view {
+    max-height: none;
+  }
+  .archive-list {
+    max-height: 14rem;
   }
 }
 
