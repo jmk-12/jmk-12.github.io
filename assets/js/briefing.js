@@ -31,9 +31,52 @@
     var d = new Date(p[0], p[1] - 1, p[2]);
     return p[1] + '월 ' + p[2] + '일 ' + '일월화수목금토'[d.getDay()] + '요일';
   }
-  function get(params) {
-    var url = API + (params ? (API.indexOf('?') > -1 ? '&' : '?') + params : '');
-    return fetch(url).then(function (r) { return r.json(); });
+  /* 데이터 불러오기
+     1) 사이트에 올라간 JSON 파일(/data/*.json)을 먼저 읽고 — 빠름
+     2) 없거나 실패하면 Apps Script 웹 앱에서 읽음 — 느리지만 항상 최신
+     3) 받은 데이터는 브라우저에 저장해 두었다가, 다음에 열 때 먼저 보여 주고 뒤에서 새로 받아 바꿈 */
+  var STATIC = BASE + '/data/';
+  var CACHE = 'db1:';
+  function fetchJson(url, opt) {
+    return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function staticName(params) {
+    var q = new URLSearchParams(params || ''), mode = q.get('mode') || 'latest';
+    if (mode === 'trend') return 'trend-' + (q.get('days') || 30) + '.json';
+    return ['latest', 'list', 'weekly', 'life'].indexOf(mode) > -1 ? mode + '.json' : null;
+  }
+  function fromApi(params) {
+    return fetchJson(API + (params ? (API.indexOf('?') > -1 ? '&' : '?') + params : ''));
+  }
+  function fetchFresh(params) {
+    var name = staticName(params);
+    if (!name) return fromApi(params);
+    return fetchJson(STATIC + name, { cache: 'no-cache' }).catch(function () { return fromApi(params); });
+  }
+  function readCache(params) {
+    try { var v = localStorage.getItem(CACHE + params); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function writeCache(params, d) {
+    try { localStorage.setItem(CACHE + params, JSON.stringify(d)); } catch (e) {}
+  }
+  // cb는 최대 두 번 불립니다: 저장해 둔 데이터로 한 번, 새 데이터가 다르면 한 번 더
+  function load(params, cb, onFail) {
+    var cached = readCache(params), shown = cached ? JSON.stringify(cached) : null;
+    if (cached) cb(cached);
+    fetchFresh(params).then(function (d) {
+      writeCache(params, d);
+      if (JSON.stringify(d) !== shown) cb(d);
+    }).catch(function (e) { if (!cached && onFail) onFail(e); });
+  }
+  // 다른 탭에서 쓸 데이터를 미리 받아 둠 (탭을 옮기면 바로 뜨도록)
+  var PREFETCH = ['mode=latest', 'mode=list&limit=90', 'mode=trend&days=30', 'mode=weekly&limit=26', 'mode=life'];
+  function prefetch(skip) {
+    setTimeout(function () {
+      PREFETCH.forEach(function (p) {
+        if (p === skip) return;
+        fetchFresh(p).then(function (d) { writeCache(p, d); }).catch(function () {});
+      });
+    }, 1200);
   }
   function catImg(item, isHr) {
     var map = isHr ? HR_IMG : ECON_IMG;
@@ -67,17 +110,22 @@
 
   /* ───────── 홈 화면 ───────── */
   function initHome() {
-    get('mode=latest').then(function (d) {
+    load('mode=latest', function (d) {
       $('#brief-date').textContent = d.date ? koDate(d.date) : (d.updated || '');
       $('#brief-headline').textContent = d.headline || '';
 
-      var list = $('#brief-list');
+      var list = $('#brief-list') || $('#home-brief .md-mini');
+      if (list.classList.contains('md-mini') && d.items && d.items.length) {
+        list.outerHTML = '<ol class="brief-list" id="brief-list"></ol>';
+        list = $('#brief-list');
+      }
       if (d.items && d.items.length) {
         list.innerHTML = d.items.slice(0, 5).map(function (it) {
           return '<li><div>' + chip(it.category) + '<a href="' + firstUrl(it) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></div></li>';
         }).join('');
       } else if (d.text) {                      // 예전 Apps Script 형식(마크다운)도 표시
-        list.outerHTML = '<div class="md-mini">' + mdToHtml(d.text) + '</div>';
+        if (list.classList.contains('md-mini')) list.innerHTML = mdToHtml(d.text);
+        else list.outerHTML = '<div class="md-mini">' + mdToHtml(d.text) + '</div>';
         externalLinks($('#home-brief'));
       } else {
         list.innerHTML = '<li class="muted">아직 오늘 브리핑이 없습니다.</li>';
@@ -113,7 +161,7 @@
           return '<li>' + ['🥇', '🥈', '🥉'][i] + ' ' + esc(t.title) + '</li>';
         }).join('');
       }
-    }).catch(function () {
+    }, function () {
       $('#brief-date').textContent = '불러오지 못했습니다';
       $('#brief-list').innerHTML = '<li class="muted">잠시 후 다시 시도해 주세요.</li>';
       $('#hr-list').innerHTML = '';
@@ -121,11 +169,12 @@
       $('#home-alerts').innerHTML = '';
     });
     renderLifeMini();
+    prefetch('mode=latest');
   }
 
   /* ───────── 아카이브 화면 ───────── */
   function initArchive() {
-    var state = { tab: 'econ', list: null, weekly: null, trend: {}, sel: 0, q: '' };
+    var state = { tab: 'econ', list: null, weekly: null, trend: {}, sel: 0, q: '', days: 30, busy: {} };
     var view = $('#archive-view');
     var dateList = $('#date-list');
     var search = $('#search');
@@ -163,15 +212,17 @@
     }
 
     function render() {
-      if (state.tab === 'trend') return renderTrend(30);
+      if (state.tab === 'trend') return renderTrend(state.days);
       if (state.tab === 'weekly') return renderWeekly();
 
       if (!state.list) {
         view.innerHTML = '<div class="card empty">불러오는 중…</div>';
-        return get('mode=list&limit=90').then(function (d) {
+        if (state.busy.list) return;
+        state.busy.list = true;
+        return load('mode=list&limit=90', function (d) {
           state.list = d.items || [];
-          render();
-        }).catch(fail);
+          if (state.tab === 'econ' || state.tab === 'hr') render();
+        }, fail);
       }
       var days = state.list.filter(function (d) {
         if (state.tab === 'hr' && !(d.hr && d.hr.length)) return false;
@@ -227,7 +278,12 @@
     function renderWeekly() {
       if (!state.weekly) {
         view.innerHTML = '<div class="card empty">불러오는 중…</div>';
-        return get('mode=weekly&limit=26').then(function (d) { state.weekly = d.items || []; render(); }).catch(fail);
+        if (state.busy.weekly) return;
+        state.busy.weekly = true;
+        return load('mode=weekly&limit=26', function (d) {
+          state.weekly = d.items || [];
+          if (state.tab === 'weekly') render();
+        }, fail);
       }
       var weeks = state.weekly;
       dateList.innerHTML = weeks.length ? weeks.map(function (w, i) {
@@ -260,9 +316,15 @@
     }
 
     function renderTrend(days) {
+      state.days = days;
       if (!state.trend[days]) {
         view.innerHTML = '<div class="card empty">불러오는 중…</div>';
-        return get('mode=trend&days=' + days).then(function (d) { state.trend[days] = d; renderTrend(days); }).catch(fail);
+        if (state.busy['t' + days]) return;
+        state.busy['t' + days] = true;
+        return load('mode=trend&days=' + days, function (d) {
+          state.trend[days] = d;
+          if (state.tab === 'trend' && state.days === days) renderTrend(days);
+        }, fail);
       }
       var t = state.trend[days];
       var ks = t.keywords || [];
@@ -324,12 +386,14 @@
     }
 
     function fail() {
+      state.busy = {};
       view.innerHTML = '<div class="card empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
       dateList.innerHTML = '';
       if (state.tab === 'hr') mountHrCalendar(view);
     }
 
     setTab(location.hash.slice(1) || 'econ', false);
+    prefetch();
   }
 
   /* ───────── 키워드 뉴스 · 생활 알림 · 경제 용어 ───────── */
@@ -458,15 +522,16 @@
       $('#alert-list').innerHTML = alertsHtml(alerts, 99, filter);
     }
     if (API) {
-      get('mode=life').then(function (d) {
+      load('mode=life', function (d) {
         alerts = d.alerts;
         $('#alerts-updated').textContent = alerts && alerts.updated ? '(' + alerts.updated + ' 업데이트)' : '';
         drawAlerts();
         $('#term-list').innerHTML = termsHtml(d.terms, false);
-      }).catch(function () {
+      }, function () {
         $('#alert-list').innerHTML = '<div class="card empty">알림을 불러오지 못했습니다.</div>';
         $('#term-list').innerHTML = '';
       });
+      prefetch('mode=life');
     }
     initPayCalc();
     initLeaveCalc();
