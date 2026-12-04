@@ -1,0 +1,110 @@
+---
+title: 홈
+home: true
+---
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">인사 · 총무 업무 기록</p>
+    <h1>반복 업무는 자동으로,<br>노하우는 기록으로.</h1>
+    <p class="lead">직접 만든 자동화와 업무 기록, 그리고 매일 아침 받아 보는 경제·HR 브리핑을 한곳에 모았습니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="briefings.html">오늘의 브리핑 보기</a>
+      <a class="btn btn-ghost" href="#automation">업무 기록 둘러보기</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap home-grid">
+
+  <aside class="side">
+    <div class="card wx-today" id="wx-today">
+      <div class="wx-head"><p class="label">오늘의 날씨</p><span class="muted" id="wx-place">서울</span></div>
+      <div class="skeleton" style="height:120px"></div>
+    </div>
+
+    <div class="card wx-week" id="wx-week">
+      <div class="wx-head"><p class="label">이번 주 날씨</p><span class="muted">7일 예보</span></div>
+      <ul class="wx-days"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ul>
+    </div>
+
+    <div class="card brief-card" id="home-brief">
+      <div class="brief-top">
+        <div>
+          <p class="label">오늘의 데일리 브리핑</p>
+          <p class="brief-date" id="brief-date">불러오는 중…</p>
+        </div>
+      </div>
+      <p class="brief-headline" id="brief-headline"></p>
+      <ol class="brief-list" id="brief-list">
+        <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+      </ol>
+      <a class="more" href="briefings.html">경제 브리핑 전체 보기 →</a>
+    </div>
+
+    <div class="card hr-card">
+      <div class="card-head">
+        <img src="assets/img/hr-hiring.svg" alt="" class="card-head-img">
+        <div>
+          <p class="label label-hr">HR 동향</p>
+          <h3>오늘 챙길 인사·노무 소식</h3>
+        </div>
+      </div>
+      <ul class="hr-list" id="hr-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+      <a class="more more-hr" href="briefings.html#hr">HR 동향 전체 보기 →</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <a class="weekly-banner card" href="briefings.html#weekly" id="weekly-banner">
+      <img src="assets/img/cover-weekly.svg" alt="" class="weekly-img">
+      <div class="weekly-body">
+        <p class="label label-weekly">이번 주 요약</p>
+        <h2 id="weekly-title">매주 금요일 오후, 한 주의 핵심을 정리합니다</h2>
+        <p id="weekly-summary">한 주 동안 받은 경제·HR 브리핑에서 가장 중요했던 이슈 3가지와 다음 주에 지켜볼 것을 모아 보여 줍니다.</p>
+        <ul class="weekly-top" id="weekly-top"></ul>
+      </div>
+    </a>
+
+    <section id="automation" class="section">
+      <div class="section-head">
+        <h2>업무 기록</h2>
+        <p>반복 업무를 자동화하고, 다음에 또 할 일을 정리한 기록</p>
+      </div>
+      <div class="project-grid">
+        <a class="project card" href="daily-briefing-bot.html">
+          <img src="assets/img/cover-briefing.svg" alt="" loading="lazy">
+          <div class="project-body">
+            <h3>경제·HR 데일리 브리핑 봇</h3>
+            <p>매일 8시 30분 경제 뉴스·HR 동향 요약과 날씨를 자동으로 받기</p>
+            <div class="tags"><span>Apps Script</span><span>Gemini</span><span>Discord</span></div>
+          </div>
+        </a>
+        <div class="project card is-soon">
+          <img src="assets/img/cover-iso.svg" alt="" loading="lazy">
+          <div class="project-body">
+            <h3>ISO 사후심사 대응 정리 <span class="badge">준비 중</span></h3>
+            <p>통합 매뉴얼, 소방대피훈련 시나리오, 위험성평가 규정 작성 경험</p>
+          </div>
+        </div>
+        <div class="project card is-soon">
+          <img src="assets/img/cover-nas.svg" alt="" loading="lazy">
+          <div class="project-body">
+            <h3>NAS 저장소 구성 기록 <span class="badge">준비 중</span></h3>
+            <p>시놀로지 NAS 볼륨 구성과 디스크 관리 메모</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>이번 달 많이 나온 키워드</h2>
+        <p><a href="briefings.html#trend">키워드 트렌드 자세히 보기 →</a></p>
+      </div>
+      <div class="card keyword-cloud" id="keyword-cloud"><span class="muted">브리핑이 쌓이면 자주 나온 키워드가 표시됩니다.</span></div>
+    </section>
+
+  </main>
+</div>

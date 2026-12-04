@@ -1,4 +1,9 @@
 title: 나의 업무 노하우
-description: 인사·총무 업무를 하며 직접 만든 자동화 도구와 해결 기록
-theme: jekyll-theme-cayman
+description: 인사·총무 업무를 하며 직접 만든 자동화 도구와 해결 기록, 매일 아침 경제·HR 브리핑
 lang: ko
+
+# Apps Script 웹 앱 주소 (새로 배포하면 여기만 바꾸면 됩니다)
+briefing_url: https://script.google.com/macros/s/AKfycbyMAatezBqCeOJ-I8Bjz4ip6JETQMx00gbLoX2aO3RgELjInLguuvGAqMTw2L3lZMxT4Q/exec
+
+exclude:
+  - README.md
