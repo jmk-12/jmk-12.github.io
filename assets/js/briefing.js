@@ -230,7 +230,7 @@
         b.addEventListener('click', function () { state.sel = +b.dataset.i; render(); });
       });
       if (!weeks.length) {
-        view.innerHTML = '<div class="card empty">첫 주간 요약은 이번 주 금요일 오후 5시쥔 만들어집니다.</div>';
+        view.innerHTML = '<div class="card empty">첫 주간 요약은 이번 주 금요일 오후 5시쯤 만들어집니다.</div>';
         return;
       }
       var w = weeks[Math.min(state.sel, weeks.length - 1)];
