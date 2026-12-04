@@ -93,6 +93,18 @@
         hr.innerHTML = '<li class="muted">새 버전 Apps Script를 연결하면 인사·노무 소식이 여기에 표시됩니다.</li>';
       }
 
+      if (d.spotlight) {
+        $('#spot-grid').innerHTML = spotlightHtml(d.spotlight, 4);
+        $('#spot-updated').textContent = d.spotlight.updated ? '(' + d.spotlight.updated.slice(5).replace('-', '/') + ' 업데이트)' : '';
+      } else {
+        $('#spot-grid').innerHTML = '<div class="card empty">키워드 뉴스는 2시간마다 새로 모읍니다. 잠시 후 다시 확인해 주세요.</div>';
+      }
+      $('#home-alerts').innerHTML = alertsHtml(d.alerts, 4);
+      if (d.terms && d.terms.length) {
+        $('#term-body').innerHTML = termsHtml(d.terms.slice(0, 1), true);
+        $('#term-card').hidden = false;
+      }
+
       var wk = d.weekly;
       if (wk && wk.title) {
         $('#weekly-title').textContent = wk.title;
@@ -105,14 +117,10 @@
       $('#brief-date').textContent = '불러오지 못했습니다';
       $('#brief-list').innerHTML = '<li class="muted">잠시 후 다시 시도해 주세요.</li>';
       $('#hr-list').innerHTML = '';
+      $('#spot-grid').innerHTML = '';
+      $('#home-alerts').innerHTML = '';
     });
-
-    get('mode=trend&days=30').then(function (t) {
-      if (!t.keywords || !t.keywords.length) return;
-      $('#keyword-cloud').innerHTML = t.keywords.slice(0, 12).map(function (k) {
-        return '<a href="briefings.html?q=' + encodeURIComponent(k.word) + '">#' + esc(k.word) + '<small>' + k.total + '</small></a>';
-      }).join('');
-    }).catch(function () {});
+    renderLifeMini();
   }
 
   /* ───────── 아카이브 화면 ───────── */
@@ -259,7 +267,7 @@
       var t = state.trend[days];
       var ks = t.keywords || [];
       var max = Math.max.apply(null, ks.map(function (k) { return k.total; }).concat([1]));
-      var html = '<div class="card trend-card"><div class="view-head"><div><h2>자주 나온 키워드</h2>' +
+      var html = '<div class="card trend-card"><div class="view-head"><div><h2>키워드 추이</h2>' +
         '<p class="muted">경제 브리핑 이슈에 붙은 키워드를 날짜별로 센 값입니다 (' + esc(t.dates && t.dates.length ? t.dates[0] + ' ~ ' + t.dates[t.dates.length - 1] : '-') + ')</p></div>' +
         '<div class="trend-controls">' + [7, 30, 90].map(function (n) {
           return '<button data-days="' + n + '" aria-pressed="' + (n === days) + '">' + n + '일</button>';
@@ -273,6 +281,11 @@
               '<td><div class="bar-track"><div class="bar" data-tip="' + esc(k.word) + ' · ' + k.total + '회" style="width:' + (k.total / max * 100).toFixed(1) + '%"></div></div></td>' +
               '<td class="num">' + k.total + '</td><td class="spark">' + spark(k.series, t.dates, k.word) + '</td></tr>';
           }).join('') + '</tbody></table></div>';
+      }
+      if (t.spotlight && t.spotlight.keywords && t.spotlight.keywords.length) {
+        html = '<div class="section-head" style="margin-top:0"><div><h2>키워드별 주요 뉴스</h2>' +
+          '<p class="trust-note">공신력 있는 언론사·공공기관 기사만 골랐습니다. (' + esc(t.spotlight.updated || '') + ' 업데이트)</p></div></div>' +
+          '<div class="spot-grid" style="margin-bottom:22px">' + spotlightHtml(t.spotlight, 6) + '</div>' + html;
       }
       view.innerHTML = html;
       view.querySelectorAll('.trend-controls button').forEach(function (b) {
@@ -317,6 +330,230 @@
     }
 
     setTab(location.hash.slice(1) || 'econ', false);
+  }
+
+  /* ───────── 키워드 뉴스 · 생활 알림 · 경제 용어 ───────── */
+  function ago(t) {
+    if (!t) return '';
+    var d = new Date(t.replace(' ', 'T') + ':00+09:00'), m = Math.round((Date.now() - d) / 60000);
+    if (isNaN(m)) return t;
+    if (m < 60) return Math.max(m, 1) + '분 전';
+    if (m < 60 * 24) return Math.round(m / 60) + '시간 전';
+    return Math.round(m / 1440) + '일 전';
+  }
+  function spotlightHtml(sp, limit) {
+    var ks = (sp && sp.keywords) || [];
+    if (!ks.length) return '<div class="card empty">아직 모은 키워드 뉴스가 없습니다.</div>';
+    return ks.slice(0, limit).map(function (k) {
+      return '<article class="card spot-card"><div class="spot-head"><span class="spot-kw">#' + esc(k.word) + '</span>' +
+        (k.count ? '<span class="muted">최근 7일 ' + esc(k.count) + '회</span>' : '') + '</div><ul class="spot-list">' +
+        (k.articles || []).map(function (a) {
+          return '<li><a href="' + safeUrl(a.url) + '" target="_blank" rel="noopener">' +
+            (a.breaking ? '<span class="tag-breaking">속보</span>' : '') + esc(a.title) + '</a>' +
+            '<div class="spot-meta">' + (a.official ? '<span class="tag-official">공공기관</span>' : '') +
+            '<b>' + esc(a.press) + '</b> · ' + esc(ago(a.time)) + '</div></li>';
+        }).join('') + '</ul></article>';
+    }).join('');
+  }
+  var ALERT_ICON = { '제도·정책': '📜', '소비자·리콜': '🛒', '사기·안전': '🚨' };
+  function alertsHtml(al, limit, filter) {
+    var items = ((al && al.items) || []).filter(function (it) { return !filter || it.category === filter; });
+    if (!items.length) return '<div class="card empty">' + (al ? '해당하는 알림이 없습니다.' : '생활 알림은 하루 두 번 새로 모읍니다. 잠시 후 다시 확인해 주세요.') + '</div>';
+    return items.slice(0, limit || 99).map(function (it) {
+      return '<article class="card alert-card a-' + esc((it.category || '').replace('·', '')) + '">' +
+        '<div class="alert-top"><span class="alert-cat">' + (ALERT_ICON[it.category] || '📌') + ' ' + esc(it.category) + '</span><span class="muted">' + esc(ago(it.time)) + '</span></div>' +
+        '<h3>' + esc(it.title) + '</h3>' + (it.summary ? '<p>' + esc(it.summary) + '</p>' : '') +
+        (it.action ? '<div class="alert-action">👉 ' + esc(it.action) + '</div>' : '') +
+        '<div class="sources">' + (it.sources || []).map(function (s) {
+          return '<a href="' + safeUrl(s.url) + '" target="_blank" rel="noopener">' + esc(s.press || '원문') + '</a>';
+        }).join('') + '</div></article>';
+    }).join('');
+  }
+  function termsHtml(terms, compact) {
+    if (!terms || !terms.length) return '<div class="card empty">오늘의 경제 용어는 아침 브리핑과 함께 만들어집니다.</div>';
+    return terms.map(function (t) {
+      var rel = t.related && t.related.source ? '<a href="' + safeUrl(t.related.source.url) + '" target="_blank" rel="noopener">관련 기사: ' + esc(t.related.title) + ' ↗</a>' : '';
+      var body = '<h3 class="term-name">' + esc(t.term) + '</h3><p class="term-def">' + esc(t.definition) + '</p>' +
+        (t.example ? '<p class="term-ex">📰 ' + esc(t.example) + '</p>' : '') + (rel ? '<div class="term-rel">' + rel + '</div>' : '');
+      return compact ? body : '<article class="card term-card">' + body + '</article>';
+    }).join('');
+  }
+
+  /* ───────── 공휴일 (공개 공휴일 데이터) ───────── */
+  var HOLIDAYS = null;
+  function loadHolidays() {
+    if (HOLIDAYS) return Promise.resolve(HOLIDAYS);
+    HOLIDAYS = {};
+    var y = new Date().getFullYear();
+    return Promise.all([y, y + 1].map(function (yy) {
+      return fetch('https://date.nager.at/api/v3/PublicHolidays/' + yy + '/KR').then(function (r) { return r.json(); })
+        .then(function (list) { list.forEach(function (h) { HOLIDAYS[h.date] = h.localName; }); }).catch(function () {});
+    })).then(function () { return HOLIDAYS; });
+  }
+
+  /* ───────── 생활 세금 캘린더 ───────── */
+  var LIFE_TYPE = { tax: { n: '세금 신고', c: '#2f6fde' }, car: { n: '자동차세', c: '#d98a0b' }, home: { n: '재산·주민세', c: '#7c5cf0' }, benefit: { n: '신청·혜택', c: '#12936d' } };
+  function lifeEvents() {
+    return Promise.all([fetch(BASE + '/assets/data/life-schedule.json').then(function (r) { return r.json(); }), loadHolidays()])
+      .then(function (res) {
+        var data = res[0], hol = res[1], today = new Date(); today.setHours(0, 0, 0, 0);
+        var off = function (d) { var k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return d.getDay() === 0 || d.getDay() === 6 || !!hol[k]; };
+        var list = [];
+        [today.getFullYear(), today.getFullYear() + 1].forEach(function (y) {
+          data.items.forEach(function (it) {
+            var sp = it.start.split('-').map(Number), ep = it.end.split('-').map(Number);
+            var start = new Date(y, sp[0] - 1, sp[1]), end = new Date(y, ep[0] - 1, ep[1]), orig = new Date(end);
+            while (off(end)) end.setDate(end.getDate() + 1);
+            list.push({ start: start, end: end, moved: end - orig !== 0, orig: orig, type: it.type, title: it.title, desc: it.desc || '', year: y });
+          });
+        });
+        list.sort(function (a, b) { return a.end - b.end; });
+        return { list: list, today: today };
+      });
+  }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function lifeRow(e, today, rich) {
+    var dd = Math.round((e.end - today) / 86400000), on = e.start <= today && today <= e.end;
+    var t = LIFE_TYPE[e.type] || LIFE_TYPE.tax;
+    var period = e.start - e.orig === 0 && !e.moved ? md(e.end) : md(e.start) + ' ~ ' + md(e.end);
+    return '<li style="--tc:' + t.c + '"><span class="dday' + (on ? ' on' : dd <= 7 ? ' soon' : '') + '">' + (on ? '진행 중' : dd === 0 ? 'D-day' : 'D-' + dd) + '</span>' +
+      '<div><div class="ev-title">' + esc(e.title) + '</div><div class="ev-meta"><span class="tag">' + t.n + '</span>' + period +
+      (e.moved ? ' <em>· 마감 ' + md(e.orig) + '이 휴일이라 연기</em>' : '') + '</div>' +
+      (rich && e.desc ? '<div class="ev-desc">' + esc(e.desc) + '</div>' : '') + '</div></li>';
+  }
+  function renderLifeMini() {
+    var box = $('#life-mini .life-mini-list');
+    if (!box) return;
+    lifeEvents().then(function (r) {
+      var next = r.list.filter(function (e) { return e.end >= r.today; }).slice(0, 3);
+      box.className = 'ev-list life-mini-list';
+      box.innerHTML = next.map(function (e) { return lifeRow(e, r.today, false); }).join('');
+    }).catch(function () { box.innerHTML = '<li class="muted">일정을 불러오지 못했습니다.</li>'; });
+  }
+
+  /* ───────── 생활 정보 페이지 ───────── */
+  function initLife() {
+    lifeEvents().then(function (r) {
+      var upcoming = r.list.filter(function (e) { return e.end >= r.today; });
+      $('#tax-next').innerHTML = '<h3>다가오는 일정</h3><ul class="ev-list">' + upcoming.slice(0, 5).map(function (e) { return lifeRow(e, r.today, true); }).join('') + '</ul>';
+      var y = r.today.getFullYear();
+      var thisYear = r.list.filter(function (e) { return e.year === y; });
+      $('#tax-year').innerHTML = '<h3>' + y + '년 전체 일정</h3><table class="tax-table"><thead><tr><th>기간</th><th>항목</th><th>내용</th></tr></thead><tbody>' +
+        thisYear.map(function (e) {
+          var t = LIFE_TYPE[e.type] || LIFE_TYPE.tax, past = e.end < r.today;
+          return '<tr class="' + (past ? 'past' : '') + '"><td class="nowrap">' + md(e.start) + (e.start - e.orig ? ' ~ ' + md(e.end) : '') + '</td>' +
+            '<td><span class="tag" style="--tc:' + t.c + '">' + t.n + '</span> <b>' + esc(e.title) + '</b></td><td class="muted">' + esc(e.desc) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }).catch(function () { $('#tax-next').innerHTML = '<p class="muted">일정을 불러오지 못했습니다.</p>'; });
+
+    var alerts = null, filter = '';
+    function drawAlerts() {
+      var cats = ['', '제도·정책', '소비자·리콜', '사기·안전'];
+      $('#alert-filter').innerHTML = cats.map(function (c) {
+        return '<button data-c="' + c + '" aria-pressed="' + (c === filter) + '">' + (c ? (ALERT_ICON[c] + ' ' + c) : '전체') + '</button>';
+      }).join('');
+      $('#alert-filter').querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { filter = b.dataset.c; drawAlerts(); });
+      });
+      $('#alert-list').innerHTML = alertsHtml(alerts, 99, filter);
+    }
+    if (API) {
+      get('mode=life').then(function (d) {
+        alerts = d.alerts;
+        $('#alerts-updated').textContent = alerts && alerts.updated ? '(' + alerts.updated + ' 업데이트)' : '';
+        drawAlerts();
+        $('#term-list').innerHTML = termsHtml(d.terms, false);
+      }).catch(function () {
+        $('#alert-list').innerHTML = '<div class="card empty">알림을 불러오지 못했습니다.</div>';
+        $('#term-list').innerHTML = '';
+      });
+    }
+    initPayCalc();
+    initLeaveCalc();
+  }
+
+  /* ───────── 계산기 (2026년 기준, 참고용 추정치) ───────── */
+  var RATE = {
+    pension: 0.0475, pensionMin: 410000, pensionMax: 6590000,  // 국민연금 근로자 4.75%, 기준소득월액 41만~659만원 (2026.7~2027.6)
+    health: 0.03595,                                         // 건강보험 근로자 3.595%
+    care: 0.004724,                                          // 장기요양 근로자 0.4724% (소득 대비 0.9448%의 절반)
+    employ: 0.009                                            // 고용보험 근로자 0.9%
+  };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function earnedDeduction(g) {          // 근로소득공제 (한도 2,000만원)
+    var d = g <= 5e6 ? g * 0.7 : g <= 15e6 ? 3.5e6 + (g - 5e6) * 0.4 : g <= 45e6 ? 7.5e6 + (g - 15e6) * 0.15 :
+      g <= 1e8 ? 12e6 + (g - 45e6) * 0.05 : 14.75e6 + (g - 1e8) * 0.02;
+    return Math.min(d, 2e7);
+  }
+  function incomeTax(base) {             // 종합소득세 기본세율
+    var B = [[14e6, .06, 0], [50e6, .15, 1.26e6], [88e6, .24, 5.76e6], [150e6, .35, 15.44e6], [300e6, .38, 19.94e6], [500e6, .40, 25.94e6], [1e9, .42, 35.94e6], [Infinity, .45, 65.94e6]];
+    for (var i = 0; i < B.length; i++) if (base <= B[i][0]) return Math.max(0, base * B[i][1] - B[i][2]);
+  }
+  function earnedCredit(tax, g) {        // 근로소득세액공제 + 한도
+    var c = tax <= 1.3e6 ? tax * 0.55 : 715000 + (tax - 1.3e6) * 0.3;
+    var lim = g <= 33e6 ? 740000 : g <= 70e6 ? Math.max(660000, 740000 - (g - 33e6) * 0.008) :
+      g <= 120e6 ? Math.max(500000, 660000 - (g - 70e6) * 0.5) : Math.max(200000, 500000 - (g - 120e6) * 0.5);
+    return Math.min(c, lim);
+  }
+  function initPayCalc() {
+    var f = $('#calc-pay'); if (!f) return;
+    function calc() {
+      var salary = (+f.salary.value || 0) * 10000, nontax = (+f.nontax.value || 0) * 10000;
+      var fam = Math.max(1, +f.family.value || 1), kids = Math.max(0, +f.kids.value || 0);
+      var month = salary / 12, taxable = Math.max(0, month - nontax);
+      var pen = Math.min(Math.max(taxable, RATE.pensionMin), RATE.pensionMax) * RATE.pension;
+      if (taxable === 0) pen = 0;
+      var hea = taxable * RATE.health, care = taxable * RATE.care, emp = taxable * RATE.employ;
+      var gross = taxable * 12;
+      var base = Math.max(0, gross - earnedDeduction(gross) - fam * 1.5e6 - pen * 12 - (hea + care + emp) * 12);
+      var t = incomeTax(base);
+      var kidCredit = kids === 0 ? 0 : kids === 1 ? 250000 : kids === 2 ? 550000 : 950000 + (kids - 3) * 400000;
+      var annualTax = Math.max(0, t - earnedCredit(t, gross) - 130000 - kidCredit);
+      var itax = annualTax / 12, ltax = itax * 0.1;
+      var ded = pen + hea + care + emp + itax + ltax, net = month - ded;
+      $('#pay-out').innerHTML =
+        '<div class="net"><small>월 예상 실수령액</small><b>' + won(net) + '</b><span>연 ' + won(net * 12) + '</span></div>' +
+        '<table><tr><td>월 세전 급여</td><td>' + won(month) + '</td></tr>' +
+        '<tr><td>국민연금 (4.75%)</td><td>-' + won(pen) + '</td></tr>' +
+        '<tr><td>건강보험 (3.595%)</td><td>-' + won(hea) + '</td></tr>' +
+        '<tr><td>장기요양 (0.4724%)</td><td>-' + won(care) + '</td></tr>' +
+        '<tr><td>고용보험 (0.9%)</td><td>-' + won(emp) + '</td></tr>' +
+        '<tr><td>소득세 (추정)</td><td>-' + won(itax) + '</td></tr>' +
+        '<tr><td>지방소득세 (소득세의 10%)</td><td>-' + won(ltax) + '</td></tr>' +
+        '<tr class="sum"><td>공제 합계</td><td>-' + won(ded) + '</td></tr></table>' +
+        '<p class="calc-note">소득세는 연간 세액을 기본공제·근로소득공제·표준세액공제·자녀세액공제만으로 계산해 12로 나눈 추정치입니다. 회사는 국세청 근로소득 간이세액표로 매달 떼고, 차이는 연말정산 때 정산됩니다. 국민연금은 기준소득월액 41만~659만원(2026.7~2027.6) 범위로 계산합니다.</p>';
+    }
+    f.addEventListener('input', calc);
+    calc();
+  }
+  function initLeaveCalc() {
+    var f = $('#calc-leave'); if (!f) return;
+    var today = new Date(), iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    f.base.value = iso(today);
+    var j = new Date(today); j.setFullYear(j.getFullYear() - 3); f.join.value = iso(j);
+    function calc() {
+      if (!f.join.value || !f.base.value) return;
+      var a = new Date(f.join.value), b = new Date(f.base.value);
+      if (b < a) { $('#leave-out').innerHTML = '<p class="muted">기준일이 입사일보다 빠릅니다.</p>'; return; }
+      var months = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()) - (b.getDate() < a.getDate() ? 1 : 0);
+      var years = Math.floor(months / 12);
+      var html, n;
+      if (years < 1) {
+        n = Math.min(months, 11);
+        var next = new Date(a); next.setFullYear(next.getFullYear() + 1);
+        html = '<div class="net"><small>지금까지 생긴 연차</small><b>' + n + '일</b><span>입사 1년 미만 · 한 달 개근할 때마다 1일 (최대 11일)</span></div>' +
+          '<p>' + md(next) + '(' + next.getFullYear() + '년)에 1년이 되면 <b>15일</b>이 새로 생깁니다.</p>';
+      } else {
+        n = Math.min(25, 15 + Math.floor((years - 1) / 2));
+        var nx = new Date(a); nx.setFullYear(a.getFullYear() + years + 1);
+        var nn = Math.min(25, 15 + Math.floor(years / 2));
+        html = '<div class="net"><small>올해(근속 ' + years + '년차) 연차</small><b>' + n + '일</b><span>근속 ' + years + '년 ' + (months % 12) + '개월</span></div>' +
+          '<p>다음 발생일 ' + nx.getFullYear() + '. ' + md(nx) + ' → <b>' + nn + '일</b></p>';
+      }
+      $('#leave-out').innerHTML = html;
+    }
+    f.addEventListener('input', calc);
+    calc();
   }
 
   /* ───────── 시장 지표 띠 ───────── */
@@ -387,15 +624,10 @@
 
   function loadHr() {
     if (HR.data) return Promise.resolve();
-    var y = new Date().getFullYear();
-    var hol = [y, y + 1].map(function (yy) {
-      return fetch('https://date.nager.at/api/v3/PublicHolidays/' + yy + '/KR').then(function (r) { return r.json(); })
-        .then(function (list) { list.forEach(function (h) { HR.holidays[h.date] = h.localName; }); })
-        .catch(function () {});
-    });
+    var hol = loadHolidays().then(function (h) { HR.holidays = h; });
     var data = fetch(BASE + '/assets/data/hr-schedule.json').then(function (r) { return r.json(); })
       .then(function (j) { HR.data = j; });
-    return Promise.all(hol.concat([data]));
+    return Promise.all([hol, data]);
   }
 
   function mountHrCalendar(view) {
@@ -571,6 +803,7 @@
   }
 
   if ($('#wx-today')) initWeather();
+  if ($('#calc-pay')) initLife();
   if (!API) return;
   if ($('#home-brief')) initHome();
   if ($('#archive')) initArchive();
