@@ -6,7 +6,6 @@
   {%- assign page_title = page.title | default: site.title -%}
   <title>{% if page.home %}{{ site.title }}{% else %}{{ page_title }} · {{ site.title }}{% endif %}</title>
   {%- case page.url -%}
-    {%- when '/daily-briefing-bot.html' -%}{%- assign cover = 'cover-briefing' -%}{%- assign blurb = '매일 8시 30분 경제 뉴스 요약과 날씨를 자동으로 받기' -%}
     {%- else -%}{%- assign cover = page.cover | default: 'cover-briefing' -%}{%- assign blurb = page.description | default: site.description -%}
   {%- endcase -%}
   <meta name="description" content="{{ blurb }}">
@@ -22,10 +21,11 @@
     <div class="wrap topbar-inner">
       <nav class="nav" aria-label="주요 메뉴">
         <a href="{{ '/' | relative_url }}">홈</a>
-        <a href="{{ '/briefings.html' | relative_url }}">브리핑</a>
+        <a href="{{ '/briefings.html' | relative_url }}">경제 브리핑</a>
         <a href="{{ '/briefings.html#hr' | relative_url }}">HR 동향</a>
+        <a href="{{ '/briefings.html#trend' | relative_url }}">키워드 뉴스</a>
+        <a href="{{ '/life.html' | relative_url }}">생활 정보</a>
         <a href="{{ '/briefings.html#weekly' | relative_url }}">주간 요약</a>
-        <a href="{{ '/#automation' | relative_url }}">업무 기록</a>
       </nav>
     </div>
   </header>
@@ -48,7 +48,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
-      <span>매일 08:30 경제·HR 브리핑 자동 업데이트 · 매주 금요일 주간 요약</span>
+      <span>매일 08:30 브리핑 · 키워드 뉴스 2시간마다 갱신 · 공신력 있는 언론사·공공기관 기사만 사용</span>
     </div>
   </footer>
 

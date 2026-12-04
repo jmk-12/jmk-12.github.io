@@ -1,0 +1,78 @@
+---
+title: 생활 정보
+description: 생활 세금 일정, 바뀌는 제도와 안전 알림, 오늘의 경제 용어, 실수령액·연차 계산기
+cover: cover-weekly
+wide: true
+---
+
+<nav class="tabs life-tabs" aria-label="생활 정보 바로가기">
+  <a href="#tax">🧾 생활 세금 캘린더</a>
+  <a href="#alerts">🛡️ 제도·안전 알림</a>
+  <a href="#terms">📘 오늘의 경제 용어</a>
+  <a href="#calc">🧮 계산기</a>
+</nav>
+
+<section class="life-section" id="tax">
+  <div class="section-head">
+    <div>
+      <h2>생활 세금 캘린더</h2>
+      <p class="trust-note">개인이 챙겨야 하는 세금·신청 일정입니다. 마감일이 주말·공휴일이면 다음 영업일로 옮겨 표시합니다. 정확한 기한과 금액은 고지서와 위택스·홈택스에서 확인하세요.</p>
+    </div>
+  </div>
+  <div class="tax-layout">
+    <div class="card tax-next" id="tax-next"><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="card tax-year" id="tax-year"><div class="skeleton"></div></div>
+  </div>
+</section>
+
+<section class="life-section" id="alerts">
+  <div class="section-head">
+    <div>
+      <h2>바뀌는 제도 · 생활 안전 알림</h2>
+      <p class="trust-note">공신력 있는 언론사와 공공기관(정책브리핑·금융감독원·소비자원 등) 기사만 모아, 생활에 영향이 있는 것만 골랐습니다. <span id="alerts-updated"></span></p>
+    </div>
+  </div>
+  <div class="alert-filter" id="alert-filter"></div>
+  <div class="alert-grid" id="alert-list">
+    <div class="card alert-card"><div class="skeleton"></div><div class="skeleton"></div></div>
+  </div>
+</section>
+
+<section class="life-section" id="terms">
+  <div class="section-head">
+    <div>
+      <h2>오늘의 경제 용어</h2>
+      <p class="trust-note">오늘 경제 브리핑에 나온 용어를 쉽게 풀었습니다. <span class="ai-badge">AI 설명</span> 중요한 판단에는 원문 기사와 공식 자료를 함께 확인하세요.</p>
+    </div>
+  </div>
+  <div class="term-grid" id="term-list"><div class="card term-card"><div class="skeleton"></div></div></div>
+</section>
+
+<section class="life-section" id="calc">
+  <div class="section-head">
+    <div>
+      <h2>계산기</h2>
+      <p class="trust-note">2026년 기준 요율로 계산한 <b>참고용 추정치</b>입니다. 실제 급여는 회사 규정, 비과세 항목, 간이세액표 적용 방식에 따라 달라질 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="calc-grid">
+    <form class="card calc" id="calc-pay" onsubmit="return false">
+      <h3>💰 연봉 실수령액</h3>
+      <label>연봉 (만원)<input type="number" name="salary" value="4000" min="0" step="100" inputmode="numeric"></label>
+      <label>월 비과세 (식대 등, 만원)<input type="number" name="nontax" value="20" min="0" step="1" inputmode="numeric"></label>
+      <div class="calc-row">
+        <label>부양가족 수 (본인 포함)<input type="number" name="family" value="1" min="1" max="10"></label>
+        <label>8~20세 자녀 수<input type="number" name="kids" value="0" min="0" max="10"></label>
+      </div>
+      <div class="calc-out" id="pay-out"></div>
+    </form>
+
+    <form class="card calc" id="calc-leave" onsubmit="return false">
+      <h3>🌴 연차 개수</h3>
+      <label>입사일<input type="date" name="join"></label>
+      <label>기준일<input type="date" name="base"></label>
+      <div class="calc-out" id="leave-out"></div>
+      <p class="calc-note">근로기준법 제60조 기준(입사일 기준). 1년간 80% 이상 출근 시 15일, 3년 이상 근속하면 2년마다 1일씩 늘어 최대 25일입니다. 회계연도 기준으로 운영하는 회사는 다를 수 있습니다. 5인 미만 사업장은 적용되지 않습니다.</p>
+    </form>
+  </div>
+</section>

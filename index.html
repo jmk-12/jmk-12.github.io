@@ -5,12 +5,12 @@ home: true
 
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="eyebrow">인사 · 총무 업무 기록</p>
-    <h1>반복 업무는 자동으로,<br>노하우는 기록으로.</h1>
-    <p class="lead">직접 만든 자동화와 업무 기록, 그리고 매일 아침 받아 보는 경제·HR 브리핑을 한곳에 모았습니다.</p>
+    <p class="eyebrow">DAILY BRIEFING · 매일 아침 8시 30분 업데이트</p>
+    <h1>오늘 꼭 알아야 할 소식만,<br>한눈에 정리했습니다.</h1>
+    <p class="lead">경제·HR 뉴스와 날씨, 생활 정보를 공신력 있는 언론사와 공공기관 자료로만 골라 매일 아침 정리합니다.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="briefings.html">오늘의 브리핑 보기</a>
-      <a class="btn btn-ghost" href="#automation">업무 기록 둘러보기</a>
+      <a class="btn btn-primary" href="briefings.html">오늘의 경제 브리핑</a>
+      <a class="btn btn-ghost" href="#spotlight">키워드 뉴스 보기</a>
     </div>
   </div>
 </section>
@@ -19,7 +19,7 @@ home: true
 
   <aside class="side">
     <div class="card wx-today" id="wx-today">
-      <div class="wx-head"><p class="label">오늘의 날씨</p><span class="muted" id="wx-place">서울</span></div>
+      <div class="wx-head"><p class="label">오늘의 날씨</p><span class="muted">서울</span></div>
       <div class="skeleton" style="height:120px"></div>
     </div>
 
@@ -28,30 +28,14 @@ home: true
       <ul class="wx-days"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
-    <div class="card brief-card" id="home-brief">
-      <div class="brief-top">
-        <div>
-          <p class="label">오늘의 데일리 브리핑</p>
-          <p class="brief-date" id="brief-date">불러오는 중…</p>
-        </div>
-      </div>
-      <p class="brief-headline" id="brief-headline"></p>
-      <ol class="brief-list" id="brief-list">
-        <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
-      </ol>
-      <a class="more" href="briefings.html">경제 브리핑 전체 보기 →</a>
+    <div class="card life-mini" id="life-mini">
+      <div class="wx-head"><p class="label label-life">생활 일정</p><a class="muted" href="life.html#tax">전체 보기 →</a></div>
+      <ul class="life-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
-    <div class="card hr-card">
-      <div class="card-head">
-        <img src="assets/img/hr-hiring.svg" alt="" class="card-head-img">
-        <div>
-          <p class="label label-hr">HR 동향</p>
-          <h3>오늘 챙길 인사·노무 소식</h3>
-        </div>
-      </div>
-      <ul class="hr-list" id="hr-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
-      <a class="more more-hr" href="briefings.html#hr">HR 동향 전체 보기 →</a>
+    <div class="card term-card" id="term-card" hidden>
+      <div class="wx-head"><p class="label label-weekly">오늘의 경제 용어</p><span class="ai-badge">AI 설명</span></div>
+      <div id="term-body"></div>
     </div>
   </aside>
 
@@ -62,48 +46,65 @@ home: true
       <div class="weekly-body">
         <p class="label label-weekly">이번 주 요약</p>
         <h2 id="weekly-title">매주 금요일 오후, 한 주의 핵심을 정리합니다</h2>
-        <p id="weekly-summary">한 주 동안 받은 경제·HR 브리핑에서 가장 중요했던 이슈 3가지와 다음 주에 지켜볼 것을 모아 보여 줍니다.</p>
+        <p id="weekly-summary">한 주 동안의 경제·HR 브리핑에서 가장 중요했던 이슈 3가지와 다음 주에 지켜볼 것을 모아 보여 줍니다.</p>
         <ul class="weekly-top" id="weekly-top"></ul>
       </div>
     </a>
 
-    <section id="automation" class="section">
+    <section id="spotlight" class="section">
       <div class="section-head">
-        <h2>업무 기록</h2>
-        <p>반복 업무를 자동화하고, 다음에 또 할 일을 정리한 기록</p>
+        <div>
+          <h2>키워드별 주요 뉴스</h2>
+          <p class="trust-note">최근 7일 브리핑에 자주 나온 키워드의 최신 기사를 <b>공신력 있는 언론사·공공기관</b> 기사로만 골랐습니다. <span id="spot-updated"></span></p>
+        </div>
+        <a class="muted" href="briefings.html#trend">키워드 추이 보기 →</a>
       </div>
-      <div class="project-grid">
-        <a class="project card" href="daily-briefing-bot.html">
-          <img src="assets/img/cover-briefing.svg" alt="" loading="lazy">
-          <div class="project-body">
-            <h3>경제·HR 데일리 브리핑 봇</h3>
-            <p>매일 8시 30분 경제 뉴스·HR 동향 요약과 날씨를 자동으로 받기</p>
-            <div class="tags"><span>Apps Script</span><span>Gemini</span><span>Discord</span></div>
-          </div>
-        </a>
-        <div class="project card is-soon">
-          <img src="assets/img/cover-iso.svg" alt="" loading="lazy">
-          <div class="project-body">
-            <h3>ISO 사후심사 대응 정리 <span class="badge">준비 중</span></h3>
-            <p>통합 매뉴얼, 소방대피훈련 시나리오, 위험성평가 규정 작성 경험</p>
-          </div>
-        </div>
-        <div class="project card is-soon">
-          <img src="assets/img/cover-nas.svg" alt="" loading="lazy">
-          <div class="project-body">
-            <h3>NAS 저장소 구성 기록 <span class="badge">준비 중</span></h3>
-            <p>시놀로지 NAS 볼륨 구성과 디스크 관리 메모</p>
-          </div>
-        </div>
+      <div class="spot-grid" id="spot-grid">
+        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
       </div>
     </section>
 
+    <div class="two-cards">
+      <div class="card brief-card" id="home-brief">
+        <div class="brief-top">
+          <div>
+            <p class="label">오늘의 경제 브리핑</p>
+            <p class="brief-date" id="brief-date">불러오는 중…</p>
+          </div>
+        </div>
+        <p class="brief-headline" id="brief-headline"></p>
+        <ol class="brief-list" id="brief-list">
+          <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+        </ol>
+        <a class="more" href="briefings.html">경제 브리핑 전체 보기 →</a>
+      </div>
+
+      <div class="card hr-card">
+        <div class="card-head">
+          <img src="assets/img/hr-hiring.svg" alt="" class="card-head-img">
+          <div>
+            <p class="label label-hr">HR 동향</p>
+            <h3>오늘 챙길 인사·노무 소식</h3>
+          </div>
+        </div>
+        <ul class="hr-list" id="hr-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+        <a class="more more-hr" href="briefings.html#hr">HR 동향·일정 캘린더 →</a>
+      </div>
+    </div>
+
     <section class="section">
       <div class="section-head">
-        <h2>이번 달 많이 나온 키워드</h2>
-        <p><a href="briefings.html#trend">키워드 트렌드 자세히 보기 →</a></p>
+        <div>
+          <h2>바뀌는 제도 · 생활 안전 알림</h2>
+          <p class="trust-note">새로 시행되는 제도, 리콜, 사기·스미싱 주의보를 언론사·공공기관 발표 기준으로 모았습니다.</p>
+        </div>
+        <a class="muted" href="life.html#alerts">전체 보기 →</a>
       </div>
-      <div class="card keyword-cloud" id="keyword-cloud"><span class="muted">브리핑이 쌓이면 자주 나온 키워드가 표시됩니다.</span></div>
+      <div class="alert-grid" id="home-alerts">
+        <div class="card alert-card"><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="card alert-card"><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
     </section>
 
   </main>
