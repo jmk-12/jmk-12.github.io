@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4bd8"/><stop offset="1" stop-color="#a77bff"/></linearGradient>
+    <radialGradient id="r" cx=".75" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#g)"/>
+  <rect width="400" height="240" fill="url(#r)"/>
+  <circle cx="40" cy="220" r="90" fill="#fff" opacity=".08"/>
+  <circle cx="360" cy="10" r="70" fill="#fff" opacity=".1"/>
+  <path d="M0 190 C80 160 140 210 220 180 S340 150 400 170 V240 H0 Z" fill="#000" opacity=".08"/>
+  
+  <g transform="translate(140 60) scale(1)"><rect x="14" y="44" width="36" height="62" rx="4" fill="#ffffff22" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="56" y="18" width="50" height="88" rx="4" fill="#ffffff22" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 34h8M86 34h8M68 50h8M86 50h8M68 66h8M86 66h8M26 60h12M26 76h12" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="74" y="84" width="14" height="22" fill="#ffd166"/></g>
+</svg>
