@@ -7,3 +7,10 @@ briefing_url: https://script.google.com/macros/s/AKfycbyMAatezBqCeOJ-I8Bjz4ip6JE
 
 exclude:
   - README.md
+
+# 모든 페이지에 새 디자인(_layouts/default.html) 적용
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
