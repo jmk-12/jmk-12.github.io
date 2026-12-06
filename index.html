@@ -41,11 +41,20 @@ home: true
 
   <main class="main">
 
+    <section class="card breaking" id="breaking" aria-labelledby="breaking-title">
+      <div class="breaking-head">
+        <h2 id="breaking-title"><span class="live-dot" aria-hidden="true"></span>속보 요약</h2>
+        <span class="muted" id="breaking-updated">매시간 갱신</span>
+      </div>
+      <ol class="breaking-list" id="breaking-list"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ol>
+      <p class="breaking-note">여러 언론사의 속보 제목을 묶어 요약했습니다. 자세한 내용은 언론사 이름을 눌러 원문에서 확인하세요.</p>
+    </section>
+
     <section id="spotlight" class="section">
       <div class="section-head">
         <div>
-          <h2>키워드별 주요 뉴스</h2>
-          <p class="trust-note">최근 7일 브리핑에 자주 나온 키워드의 최신 기사를 <b>공신력 있는 언론사·공공기관</b> 기사로만 골랐습니다. <span id="spot-updated"></span></p>
+          <h2>오늘 새로 뜬 이슈</h2>
+          <p class="trust-note">오늘 브리핑에서 지난주보다 많이 나온 키워드부터 보여 줍니다. 기사는 <b>공신력 있는 언론사·공공기관</b> 것만 골랐습니다. <span id="spot-updated"></span></p>
         </div>
         <a class="muted" href="briefings.html#trend">키워드 추이</a>
       </div>

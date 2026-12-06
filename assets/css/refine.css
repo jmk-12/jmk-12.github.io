@@ -106,3 +106,40 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* ───────────────────────── 속보 요약 · 새로 뜬 이슈 · 홈 정렬 ───────────────────────── */
+.main { padding-top: 0; }
+.breaking { padding: 20px 22px 16px; }
+.breaking-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.breaking-head h2 { font-size: 19px; display: flex; align-items: center; gap: 9px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: #d6293e; box-shadow: 0 0 0 4px rgba(214, 41, 62, .15); }
+.breaking-list { list-style: none; margin: 0; padding: 0; }
+.breaking-list li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.breaking-list li:first-child { border-top: 0; }
+.breaking-list li.skeleton, .breaking-list li.breaking-empty { display: block; }
+.breaking-empty { color: var(--muted); font-size: 14.5px; padding: 14px 0 6px; }
+.breaking-list time { font-size: 14px; font-weight: 800; color: #c81e36; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.b-title { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.b-sum { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+.b-src { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; }
+.b-src a { color: var(--muted); font-weight: 600; }
+.b-src a::after { content: " ↗"; }
+.b-src span { color: var(--muted); }
+.breaking-note { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px; }
+
+.kw-badge { display: inline-block; margin-left: 8px; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 2px; background: #eef1f7; color: var(--ink-2); }
+.kw-badge.new { background: #fde8eb; color: #c81e36; }
+.kw-badge.up { background: #fff3e0; color: #b25e09; }
+.spot-kw::first-letter { color: inherit; }
+
+@media (max-width: 1024px) {
+  /* 휴대폰·태블릿: 오늘 날씨 → 속보·뉴스 → 나머지 순서 */
+  .side { display: contents; }
+  .home-grid > .side > .wx-today { order: 1; }
+  .home-grid > .main { order: 2; }
+  .home-grid > .side > * { order: 3; }
+  .home-grid > .side > .wx-today { order: 1; }
+}
+@media (max-width: 720px) {
+  .breaking-list li { grid-template-columns: 1fr; gap: 2px; }
+}

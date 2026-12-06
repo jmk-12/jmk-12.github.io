@@ -202,6 +202,8 @@
         $('#spot-grid').innerHTML = '<div class="card empty">키워드 뉴스는 2시간마다 새로 모읍니다. 잠시 후 다시 확인해 주세요.</div>';
       }
       $('#home-alerts').innerHTML = alertsHtml(d.alerts, 4);
+      $('#breaking-list').innerHTML = breakingHtml(d.breaking);
+      if (d.breaking && d.breaking.updated) $('#breaking-updated').textContent = d.breaking.updated.slice(11, 16) + ' 기준 · 매시간 갱신';
       if (d.terms && d.terms.length) {
         $('#term-body').innerHTML = termsHtml(d.terms.slice(0, 1), true);
         $('#term-card').hidden = false;
@@ -221,6 +223,7 @@
       $('#hr-list').innerHTML = '';
       $('#spot-grid').innerHTML = '';
       $('#home-alerts').innerHTML = '';
+      $('#breaking-list').innerHTML = '';
     });
     renderLifeMini();
     prefetch('mode=latest');
@@ -400,8 +403,8 @@
           }).join('') + '</tbody></table></div>';
       }
       if (t.spotlight && t.spotlight.keywords && t.spotlight.keywords.length) {
-        html = '<div class="section-head" style="margin-top:0"><div><h2>키워드별 주요 뉴스</h2>' +
-          '<p class="trust-note">공신력 있는 언론사·공공기관 기사만 골랐습니다. (' + esc(t.spotlight.updated || '') + ' 업데이트)</p></div></div>' +
+        html = '<div class="section-head" style="margin-top:0"><div><h2>오늘 새로 뜬 이슈</h2>' +
+          '<p class="trust-note">오늘 브리핑에서 지난주보다 많이 나온 키워드부터, 공신력 있는 언론사·공공기관 기사만 골랐습니다. (' + esc(t.spotlight.updated || '') + ' 업데이트)</p></div></div>' +
           '<div class="spot-grid" style="margin-bottom:22px">' + spotlightHtml(t.spotlight, 6) + '</div>' + html;
       }
       view.innerHTML = html;
@@ -464,14 +467,29 @@
     var ks = (sp && sp.keywords) || [];
     if (!ks.length) return '<div class="card empty">아직 모은 키워드 뉴스가 없습니다.</div>';
     return ks.slice(0, limit).map(function (k) {
-      return '<article class="card spot-card"><div class="spot-head"><span class="spot-kw">#' + esc(k.word) + '</span>' +
-        (k.count ? '<span class="muted">최근 7일 ' + esc(k.count) + '회</span>' : '') + '</div><ul class="spot-list">' +
+      var badge = k.status === 'new' ? '<span class="kw-badge new">새 이슈</span>' :
+        k.status === 'rising' ? '<span class="kw-badge up">급상승</span>' :
+        k.streak > 1 ? '<span class="kw-badge">' + esc(k.streak) + '일째</span>' : '';
+      var meta = k.status ? '오늘 ' + esc(k.today) + '회 · ' + (k.status === 'new' ? '지난주 없음' : '평소 ' + esc(k.avg) + '회') : (k.count ? '최근 7일 ' + esc(k.count) + '회' : '');
+      return '<article class="card spot-card"><div class="spot-head"><span class="spot-kw">#' + esc(k.word) + badge + '</span>' +
+        (meta ? '<span class="muted">' + meta + '</span>' : '') + '</div><ul class="spot-list">' +
         (k.articles || []).map(function (a) {
           return '<li><a href="' + safeUrl(a.url) + '" target="_blank" rel="noopener">' +
             (a.breaking ? '<span class="tag-breaking">속보</span>' : '') + esc(a.title) + '</a>' +
             '<div class="spot-meta">' + (a.official ? '<span class="tag-official">공공기관</span>' : '') +
             '<b>' + esc(a.press) + '</b> · ' + esc(ago(a.time)) + '</div></li>';
         }).join('') + '</ul></article>';
+    }).join('');
+  }
+  function breakingHtml(br) {
+    var items = (br && br.items) || [];
+    if (!items.length) return '<li class="breaking-empty">최근 12시간 안에 나온 속보가 없습니다. 매시간 다시 확인합니다.</li>';
+    return items.map(function (it) {
+      return '<li><time>' + esc((it.time || '').slice(11, 16)) + '</time><div>' +
+        '<p class="b-title">' + esc(it.title) + '</p>' + (it.summary ? '<p class="b-sum">' + esc(it.summary) + '</p>' : '') +
+        '<p class="b-src">' + (it.sources || []).map(function (s) {
+          return '<a href="' + safeUrl(s.url) + '" target="_blank" rel="noopener">' + esc(s.press || '원문') + '</a>';
+        }).join('') + '<span>' + esc(ago(it.time)) + '</span></p></div></li>';
     }).join('');
   }
   var ALERT_ICON = { '제도·정책': '📜', '소비자·리콜': '🛒', '사기·안전': '🚨' };
