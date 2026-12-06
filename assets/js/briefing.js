@@ -100,6 +100,34 @@
     el.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
   }
 
+  /* ───────── 현재 날짜·시간 (한국 시간) ───────── */
+  function kstParts(d) {
+    var f = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric',
+      weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    var o = {};
+    f.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  function todayKst(offset) {
+    var p = kstParts(new Date(Date.now() + (offset || 0) * 86400000));
+    return p.year + '-' + ('0' + p.month).slice(-2) + '-' + ('0' + p.day).slice(-2);
+  }
+  function dayTag(ymd) {
+    if (ymd === todayKst()) return '<span class="day-tag today">오늘</span>';
+    if (ymd === todayKst(-1)) return '<span class="day-tag">어제</span>';
+    return '';
+  }
+  var clock = $('#clock');
+  if (clock) {
+    var tick = function () {
+      var p = kstParts(new Date());
+      clock.querySelector('.clock-date').innerHTML = '<span class="y">' + p.year + '년 </span>' + p.month + '월 ' + p.day + '일 (' + p.weekday + ')';
+      clock.querySelector('.clock-time').textContent = (p.hour === '24' ? '00' : p.hour) + ':' + p.minute;
+      setTimeout(tick, 60000 - Date.now() % 60000 + 50);   // 다음 정각 분에 맞춰 갱신
+    };
+    tick();
+  }
+
   /* ───────── 상단 메뉴: 스크롤하면 배경 생김 ───────── */
   var topbar = $('.topbar');
   if (document.body.classList.contains('is-home') && topbar) {
@@ -111,7 +139,7 @@
   /* ───────── 홈 화면 ───────── */
   function initHome() {
     load('mode=latest', function (d) {
-      $('#brief-date').textContent = d.date ? koDate(d.date) : (d.updated || '');
+      $('#brief-date').innerHTML = d.date ? esc(koDate(d.date)) + dayTag(d.date) : esc(d.updated || '');
       $('#brief-headline').textContent = d.headline || '';
 
       var list = $('#brief-list') || $('#home-brief .md-mini');
@@ -250,7 +278,7 @@
       var isHr = state.tab === 'hr';
       var items = isHr ? (d.hr || []) : (d.items || []);
       var q = state.q;
-      var html = '<div class="view-head"><div><h2>' + esc(koDate(d.date)) + '</h2>' +
+      var html = '<div class="view-head"><div><h2>' + esc(koDate(d.date)) + dayTag(d.date) + '</h2>' +
         '<p class="muted">' + (isHr ? 'HR 동향' : '경제 브리핑') + ' · ' + esc(d.updated || '') + ' 저장</p></div>' +
         (!isHr && d.weather ? '<div class="weather">' + weatherHtml(d.weather) + '</div>' : '') + '</div>';
 
