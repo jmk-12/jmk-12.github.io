@@ -5,12 +5,12 @@ home: true
 
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="eyebrow">DAILY BRIEFING · 매일 아침 7시쯤 업데이트</p>
-    <h1>오늘 꼭 알아야 할 소식만,<br>한눈에 정리했습니다.</h1>
-    <p class="lead">경제·HR 뉴스와 날씨, 생활 정보를 공신력 있는 언론사와 공공기관 자료로만 골라 매일 아침 정리합니다.</p>
+    <p class="hero-meta" id="hero-meta">매일 아침 7시쯤 새 브리핑이 올라옵니다</p>
+    <h1 id="hero-date">오늘의 브리핑</h1>
+    <p class="lead" id="hero-lead">경제·HR 뉴스와 날씨, 생활 정보를 공신력 있는 언론사와 공공기관 자료로만 골라 정리합니다.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="briefings.html">오늘의 경제 브리핑</a>
-      <a class="btn btn-ghost" href="#spotlight">키워드 뉴스 보기</a>
+      <a class="btn btn-primary" href="briefings.html">경제 브리핑 읽기</a>
+      <a class="btn btn-ghost" href="#spotlight">키워드 뉴스</a>
     </div>
   </div>
 </section>
@@ -29,7 +29,7 @@ home: true
     </div>
 
     <div class="card life-mini" id="life-mini">
-      <div class="wx-head"><p class="label label-life">생활 일정</p><a class="muted" href="life.html#tax">전체 보기 →</a></div>
+      <div class="wx-head"><p class="label label-life">생활 일정</p><a class="muted" href="life.html#tax">전체 보기</a></div>
       <ul class="life-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
@@ -41,23 +41,13 @@ home: true
 
   <main class="main">
 
-    <a class="weekly-banner card" href="briefings.html#weekly" id="weekly-banner">
-      <img src="assets/img/cover-weekly.svg" alt="" class="weekly-img">
-      <div class="weekly-body">
-        <p class="label label-weekly">이번 주 요약</p>
-        <h2 id="weekly-title">매주 금요일 오후, 한 주의 핵심을 정리합니다</h2>
-        <p id="weekly-summary">한 주 동안의 경제·HR 브리핑에서 가장 중요했던 이슈 3가지와 다음 주에 지켜볼 것을 모아 보여 줍니다.</p>
-        <ul class="weekly-top" id="weekly-top"></ul>
-      </div>
-    </a>
-
     <section id="spotlight" class="section">
       <div class="section-head">
         <div>
           <h2>키워드별 주요 뉴스</h2>
           <p class="trust-note">최근 7일 브리핑에 자주 나온 키워드의 최신 기사를 <b>공신력 있는 언론사·공공기관</b> 기사로만 골랐습니다. <span id="spot-updated"></span></p>
         </div>
-        <a class="muted" href="briefings.html#trend">키워드 추이 보기 →</a>
+        <a class="muted" href="briefings.html#trend">키워드 추이</a>
       </div>
       <div class="spot-grid" id="spot-grid">
         <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
@@ -77,7 +67,7 @@ home: true
         <ol class="brief-list" id="brief-list">
           <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
         </ol>
-        <a class="more" href="briefings.html">경제 브리핑 전체 보기 →</a>
+        <a class="more" href="briefings.html">경제 브리핑 전체 보기</a>
       </div>
 
       <div class="card hr-card">
@@ -89,7 +79,7 @@ home: true
           </div>
         </div>
         <ul class="hr-list" id="hr-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
-        <a class="more more-hr" href="briefings.html#hr">HR 동향·일정 캘린더 →</a>
+        <a class="more more-hr" href="briefings.html#hr">HR 동향과 일정 캘린더</a>
       </div>
     </div>
 
@@ -99,13 +89,23 @@ home: true
           <h2>바뀌는 제도 · 생활 안전 알림</h2>
           <p class="trust-note">새로 시행되는 제도, 리콜, 사기·스미싱 주의보를 언론사·공공기관 발표 기준으로 모았습니다.</p>
         </div>
-        <a class="muted" href="life.html#alerts">전체 보기 →</a>
+        <a class="muted" href="life.html#alerts">전체 보기</a>
       </div>
       <div class="alert-grid" id="home-alerts">
         <div class="card alert-card"><div class="skeleton"></div><div class="skeleton"></div></div>
         <div class="card alert-card"><div class="skeleton"></div><div class="skeleton"></div></div>
       </div>
     </section>
+
+    <a class="weekly-banner card" href="briefings.html#weekly" id="weekly-banner">
+      <img src="assets/img/cover-weekly.svg" alt="" class="weekly-img">
+      <div class="weekly-body">
+        <p class="label label-weekly">이번 주 요약</p>
+        <h2 id="weekly-title">매주 금요일 오후, 한 주의 핵심을 정리합니다</h2>
+        <p id="weekly-summary">한 주 동안의 경제·HR 브리핑에서 가장 중요했던 이슈 3가지와 다음 주에 지켜볼 것을 모아 보여 줍니다.</p>
+        <ul class="weekly-top" id="weekly-top"></ul>
+      </div>
+    </a>
 
   </main>
 </div>

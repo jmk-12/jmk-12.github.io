@@ -128,6 +128,27 @@
     tick();
   }
 
+  /* ───────── 지금 보고 있는 메뉴 표시 ───────── */
+  function markNav() {
+    var path = location.pathname.replace(BASE, '') || '/', hash = location.hash;
+    if (path === '/' || path === '/index.html') path = '/';
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      var u = new URL(a.href, location.href), p = u.pathname.replace(BASE, '') || '/';
+      if (p === '/index.html') p = '/';
+      var on = p === path && (p !== '/briefings.html' || (u.hash || '') === (hash === '#econ' ? '' : hash));
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  markNav();
+  window.addEventListener('hashchange', markNav);
+
+  /* ───────── 홈 상단: 오늘 날짜 ───────── */
+  var heroDate = $('#hero-date');
+  if (heroDate) {
+    var hp = kstParts(new Date());
+    heroDate.textContent = hp.month + '월 ' + hp.day + '일 ' + '일월화수목금토'['일월화수목금토'.indexOf(hp.weekday)] + '요일';
+  }
+
   /* ───────── 상단 메뉴: 스크롤하면 배경 생김 ───────── */
   var topbar = $('.topbar');
   if (document.body.classList.contains('is-home') && topbar) {
@@ -141,6 +162,11 @@
     load('mode=latest', function (d) {
       $('#brief-date').innerHTML = d.date ? esc(koDate(d.date)) + dayTag(d.date) : esc(d.updated || '');
       $('#brief-headline').textContent = d.headline || '';
+      if (d.headline) $('#hero-lead').textContent = d.headline;
+      if (d.updated) {
+        var ud = d.updated.slice(0, 10), ut = d.updated.slice(11, 16);
+        $('#hero-meta').textContent = (ud === todayKst() ? '오늘 ' : ud === todayKst(-1) ? '어제 ' : koDate(ud) + ' ') + ut + ' 업데이트된 브리핑';
+      }
 
       var list = $('#brief-list') || $('#home-brief .md-mini');
       if (list.classList.contains('md-mini') && d.items && d.items.length) {
@@ -218,6 +244,7 @@
         b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
       });
       if (push) history.replaceState(null, '', location.pathname + location.search + (tab === 'econ' ? '' : '#' + tab));
+      markNav();
       archive.classList.toggle('no-nav', tab === 'trend');
       search.hidden = tab === 'weekly';
       state.sel = 0;
