@@ -163,3 +163,39 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 @media (max-width: 1024px) {
   .footer-inner { padding-bottom: 84px; }
 }
+
+/* ───────────────────────── 발자취 (블로그) ───────────────────────── */
+.fp { max-width: 860px; margin: 0 auto; }
+.fp-empty { padding: 28px 24px; color: var(--muted); text-align: center; }
+.fp-month { margin-bottom: 18px; }
+.fp-month > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 6px 2px 12px; }
+.fp-month > summary::-webkit-details-marker { display: none; }
+.fp-month > summary::after { content: "펼치기"; margin-left: auto; font-size: 13px; font-weight: 600; color: var(--blue); }
+.fp-month[open] > summary::after { content: "접기"; }
+.fp-month-name { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.fp-count { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.fp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fp-item { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 22px; color: inherit; text-decoration: none; transition: box-shadow .15s, border-color .15s; }
+.fp-item:hover { box-shadow: var(--shadow-lg); border-color: #cfd7e6; }
+.fp-item time { display: grid; justify-items: center; align-content: start; padding-top: 2px; }
+.fp-item time b { font-size: 26px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fp-item time small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.fp-body h3 { font-size: 17px; margin: 0 0 4px; color: var(--ink); line-height: 1.45; }
+.fp-body p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+.fp-tags, .post-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.post-tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eef1f7; color: var(--ink-2); }
+
+.post-meta { align-items: center; margin: 0 0 18px; }
+.post-meta time { font-size: 14px; font-weight: 700; color: var(--ink-2); margin-right: 6px; }
+.post-note { font-size: 13.5px; color: var(--muted); background: var(--bg); border-radius: 10px; padding: 10px 14px; margin: 0 0 26px !important; }
+.prose .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+.post-nav a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.post-nav a:hover { border-color: var(--blue); }
+.post-nav a small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.post-nav .next { text-align: right; grid-column: 2; }
+@media (max-width: 720px) {
+  .fp-item { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+  .fp-item time b { font-size: 22px; }
+  .prose .post-nav { grid-template-columns: 1fr; }
+  .post-nav .next { grid-column: auto; }
+}
