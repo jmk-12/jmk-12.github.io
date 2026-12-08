@@ -12,13 +12,12 @@ wide: true
   {%- for g in groups %}
   <details class="fp-month"{% if forloop.index <= 2 %} open{% endif %}>
     <summary><span class="fp-month-name">{{ g.name }}</span><span class="fp-count">{{ g.size }}편</span></summary>
-    <ol class="fp-list">
+    <ol class="fp-grid">
       {%- for p in g.items %}
-      {%- assign wd = p.date | date: '%w' | plus: 0 %}
       <li>
-        <a class="card fp-item" href="{{ p.url | relative_url }}">
-          <time datetime="{{ p.date | date_to_xmlschema }}"><b>{{ p.date | date: '%-d' }}</b><small>{{ '일월화수목금토' | slice: wd }}</small></time>
-          <div class="fp-body">
+        <a class="card fp-card" href="{{ p.url | relative_url }}">
+          {% include thumb.html p=p %}
+          <div class="fp-card-body">
             <h3>{{ p.title }}</h3>
             {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
             {%- if p.tags.size > 0 %}<div class="fp-tags">{% for t in p.tags %}<span class="post-tag">{{ t }}</span>{% endfor %}</div>{% endif %}

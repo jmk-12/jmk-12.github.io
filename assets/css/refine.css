@@ -165,7 +165,7 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 }
 
 /* ───────────────────────── 발자취 (블로그) ───────────────────────── */
-.fp { max-width: 860px; margin: 0 auto; }
+.fp { margin: 0 auto; }
 .fp-empty { padding: 28px 24px; color: var(--muted); text-align: center; }
 .fp-month { margin-bottom: 18px; }
 .fp-month > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -174,14 +174,14 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 .fp-month[open] > summary::after { content: "접기"; }
 .fp-month-name { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
 .fp-count { font-size: 13.5px; color: var(--muted); font-weight: 600; }
-.fp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.fp-item { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 22px; color: inherit; text-decoration: none; transition: box-shadow .15s, border-color .15s; }
-.fp-item:hover { box-shadow: var(--shadow-lg); border-color: #cfd7e6; }
-.fp-item time { display: grid; justify-items: center; align-content: start; padding-top: 2px; }
-.fp-item time b { font-size: 26px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
-.fp-item time small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-.fp-body h3 { font-size: 17px; margin: 0 0 4px; color: var(--ink); line-height: 1.45; }
-.fp-body p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+.fp-grid { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fp-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.fp-card:hover { text-decoration: none; box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.fp-card .thumb { border-radius: 0; }
+.fp-card-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.fp-card-body h3 { font-size: 16px; margin: 0; color: var(--ink); line-height: 1.45; }
+.fp-card-body p { font-size: 14px; color: var(--ink-2); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-card .fp-tags { margin-top: auto; padding-top: 4px; }
 .fp-tags, .post-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .post-tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eef1f7; color: var(--ink-2); }
 
@@ -194,8 +194,6 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 .post-nav a small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 .post-nav .next { text-align: right; grid-column: 2; }
 @media (max-width: 720px) {
-  .fp-item { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
-  .fp-item time b { font-size: 22px; }
   .prose .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { grid-column: auto; }
 }
@@ -210,3 +208,20 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 @media (max-width: 720px) {
   .nav a { padding: 8px 6px; font-size: 14px; }
 }
+
+/* ───────────────────────── 발자취 썸네일 (유튜브 썸네일 느낌) ───────────────────────── */
+.thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; container-type: inline-size; background: #1f2a44; }
+.thumb-in { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 6cqw 6cqw 7cqw; color: #fff; background: var(--thumb) 22cqw center / auto 125% no-repeat; }
+.thumb-in::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 16, 34, .94) 0%, rgba(10, 16, 34, .8) 42%, rgba(10, 16, 34, .1) 100%); }
+.thumb-date { position: absolute; top: 5.5cqw; left: 6cqw; font-size: 3.6cqw; font-weight: 800; line-height: 1.55;
+  background: #fff; color: var(--ink); padding: 0 .6em; border-radius: .35em; font-variant-numeric: tabular-nums; }
+.thumb-big { display: block; max-width: 70%; font-size: 9cqw; font-weight: 900; line-height: 1.16; letter-spacing: -.04em;
+  word-break: keep-all; text-shadow: 0 .05em .3em rgba(0, 0, 0, .4); }
+.thumb-big mark { background: var(--sun); color: #14192b; padding: 0 .1em; border-radius: .1em; text-shadow: none;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.thumb-small { display: block; max-width: 70%; margin-top: 2.6cqw; font-size: 3.9cqw; font-weight: 700; color: rgba(255, 255, 255, .85); word-break: keep-all; }
+.post-thumb { margin: 0 0 22px; border-radius: 14px; }
+@media (max-width: 1024px) { .fp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .fp-grid { grid-template-columns: 1fr; gap: 14px; } }

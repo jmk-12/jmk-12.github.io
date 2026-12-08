@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- assign wd = page.date | date: '%w' | plus: 0 -%}
+{% include thumb.html p=page cls="post-thumb" %}
 <div class="post-meta">
   <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }} {{ '일월화수목금토' | slice: wd }}요일</time>
   {%- for t in page.tags %}<span class="post-tag">{{ t }}</span>{% endfor %}

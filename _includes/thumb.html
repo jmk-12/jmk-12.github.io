@@ -1,0 +1,10 @@
+{%- assign tp = include.p -%}
+{%- assign timg = tp.thumb_img | default: 'cat-etc' -%}
+{%- assign tbig = tp.thumb_big | default: tp.title | escape -%}
+{%- if tp.thumb_hl and tp.thumb_hl != '' -%}
+  {%- assign thl = tp.thumb_hl | escape -%}
+  {%- assign tmark = '<mark>' | append: thl | append: '</mark>' -%}
+  {%- assign tbig = tbig | replace_first: thl, tmark -%}
+{%- endif -%}
+{%- assign twd = tp.date | date: '%w' | plus: 0 -%}
+<div class="thumb{% if include.cls %} {{ include.cls }}{% endif %}"><div class="thumb-in" style="--thumb: url('{{ '/assets/img/' | append: timg | append: '.svg' | relative_url }}')"><span class="thumb-date">{{ tp.date | date: '%-m.%-d' }} {{ '일월화수목금토' | slice: twd }}</span><strong class="thumb-big">{{ tbig }}</strong>{% if tp.thumb_small %}<span class="thumb-small">{{ tp.thumb_small | escape }}</span>{% endif %}</div></div>
