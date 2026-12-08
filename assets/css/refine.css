@@ -168,7 +168,7 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
 .fp { max-width: 860px; margin: 0 auto; }
 .fp-empty { padding: 28px 24px; color: var(--muted); text-align: center; }
 .fp-month { margin-bottom: 18px; }
-.fp-month > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 6px 2px 12px; }
+.fp-month > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .fp-month > summary::-webkit-details-marker { display: none; }
 .fp-month > summary::after { content: "펼치기"; margin-left: auto; font-size: 13px; font-weight: 600; color: var(--blue); }
 .fp-month[open] > summary::after { content: "접기"; }
@@ -198,4 +198,15 @@ a.weekly-banner:hover { transform: none; box-shadow: var(--shadow-lg); }
   .fp-item time b { font-size: 22px; }
   .prose .post-nav { grid-template-columns: 1fr; }
   .post-nav .next { grid-column: auto; }
+}
+
+/* 메뉴 7칸 (발자취 추가) — 좁은 화면에선 한 줄로 두고 옆으로 밀어서 보기 */
+.nav { grid-template-columns: repeat(7, 1fr); }
+.nav a { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .nav { grid-template-columns: repeat(7, auto); overflow-x: auto; scrollbar-width: none; }
+  .nav a { padding: 9px 8px; font-size: 14.5px; }
+}
+@media (max-width: 720px) {
+  .nav a { padding: 8px 6px; font-size: 14px; }
 }
