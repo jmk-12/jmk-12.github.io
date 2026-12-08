@@ -1,0 +1,26 @@
+{
+  "name": "데일리 브리핑",
+  "short_name": "브리핑",
+  "description": "경제·HR 뉴스, 날씨, 생활 정보를 매일 아침 정리합니다",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "ko",
+  "dir": "ltr",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2f6fde",
+  "categories": ["news", "finance", "productivity"],
+  "icons": [
+    { "src": "/assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "경제 브리핑", "url": "/briefings.html", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "HR 동향", "url": "/briefings.html#hr", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "발자취", "url": "/footprints.html", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

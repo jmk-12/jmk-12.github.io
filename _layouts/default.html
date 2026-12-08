@@ -12,6 +12,12 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ blurb }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
+  <meta name="theme-color" content="#2f6fde">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="브리핑">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/app/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="stylesheet" href="{{ '/assets/css/refine.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -60,5 +66,6 @@
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
   <script src="{{ '/assets/js/briefing.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/totop.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/pwa.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
