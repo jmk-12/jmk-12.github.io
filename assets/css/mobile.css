@@ -1,0 +1,15 @@
+/* 모바일 화면 보정
+ * 경제 브리핑 페이지가 휴대폰에서 좌우로 넘치던 문제를 고칩니다.
+ * - 원인: 브리핑 영역의 칸 너비가 "내용 최소 폭"을 따라가면서, 옆으로 밀어 보는 시장 지표 띠(약 2,100px)에 맞춰 늘어남
+ * - 해결: 칸 너비를 화면 폭 안으로 고정하고, 휴대폰에서는 시장 지표 6개를 2칸 × 3줄로 한눈에 보여 줌 */
+.archive { grid-template-columns: minmax(0, 1fr); }
+.archive > * { min-width: 0; }
+@media (min-width: 721px) {
+  .archive { grid-template-columns: 260px minmax(0, 1fr); }
+  .archive.no-nav { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .market-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; overflow: visible; }
+  .mk { flex: none; padding: 2px 12px; }
+  .mk:nth-child(odd) { border-left: 0; padding-left: 0; }
+}
