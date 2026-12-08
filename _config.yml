@@ -3,9 +3,6 @@ description: 경제·HR 뉴스, 날씨, 생활 정보를 공신력 있는 출처
 lang: ko
 timezone: Asia/Seoul
 
-# 발자취 글 주소 (예: /footprints/2026/12/08/daily/)
-permalink: /footprints/:year/:month/:day/:title/
-
 # Apps Script 웹 앱 주소 (새로 배포하면 여기만 바꾸면 됩니다)
 briefing_url: https://script.google.com/macros/s/AKfycbyMAatezBqCeOJ-I8Bjz4ip6JETQMx00gbLoX2aO3RgELjInLguuvGAqMTw2L3lZMxT4Q/exec
 
@@ -24,3 +21,4 @@ defaults:
     values:
       layout: post
       cover: cover-weekly
+      permalink: /footprints/:year/:month/:day/:title/   # 발자취 글 주소 (다른 페이지 주소는 그대로)
