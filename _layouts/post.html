@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign wd = page.date | date: '%w' | plus: 0 -%}
+<div class="post-meta">
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }} {{ '일월화수목금토' | slice: wd }}요일</time>
+  {%- for t in page.tags %}<span class="post-tag">{{ t }}</span>{% endfor %}
+</div>
+{% if page.auto %}<p class="post-note">매일 아침 모은 뉴스 요약을 바탕으로 AI가 정리한 글이에요. 자세한 내용은 맨 아래 원문 기사에서 확인해 주세요.</p>{% endif %}
+{{ content }}
+<nav class="post-nav" aria-label="다른 글">
+  {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>다음 글</small>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
+</nav>
+<script>document.addEventListener('DOMContentLoaded', function () { var a = document.querySelector('.nav a[href$="footprints.html"]'); if (a) a.setAttribute('aria-current', 'page'); });</script>

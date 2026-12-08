@@ -27,6 +27,7 @@
         <a href="{{ '/briefings.html#weekly' | relative_url }}">주간 요약</a>
         <a href="{{ '/briefings.html#hr' | relative_url }}">HR 동향</a>
         <a href="{{ '/life.html' | relative_url }}">생활 정보</a>
+        <a href="{{ '/footprints.html' | relative_url }}">발자취</a>
       </nav>
       <div class="clock" id="clock" aria-label="현재 날짜와 시간"><span class="clock-date"></span><span class="clock-time"></span></div>
     </div>
@@ -37,7 +38,7 @@
   {% else %}
     <section class="page-hero" style="--cover: url('{{ '/assets/img/' | append: cover | append: '.svg' | relative_url }}')">
       <div class="wrap page-hero-inner">
-        <a class="crumb" href="{{ '/' | relative_url }}">← 홈</a>
+        {% if page.collection == "posts" %}<a class="crumb" href="{{ '/footprints.html' | relative_url }}">← 발자취</a>{% else %}<a class="crumb" href="{{ '/' | relative_url }}">← 홈</a>{% endif %}
         <h1>{{ page_title }}</h1>
         <p>{{ blurb }}</p>
       </div>

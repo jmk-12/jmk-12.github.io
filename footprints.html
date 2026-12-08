@@ -1,0 +1,33 @@
+---
+title: 발자취
+description: 매일 아침 브리핑을 하루 정리 글로 남겨 두는 곳이에요
+cover: cover-weekly
+wide: true
+---
+<section class="fp">
+  {%- if site.posts.size == 0 %}
+  <div class="card fp-empty">아직 글이 없어요. 첫 글은 다음 아침 브리핑과 함께 올라와요.</div>
+  {%- else %}
+  {%- assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y년 %-m월'" %}
+  {%- for g in groups %}
+  <details class="fp-month"{% if forloop.index <= 2 %} open{% endif %}>
+    <summary><span class="fp-month-name">{{ g.name }}</span><span class="fp-count">{{ g.size }}편</span></summary>
+    <ol class="fp-list">
+      {%- for p in g.items %}
+      {%- assign wd = p.date | date: '%w' | plus: 0 %}
+      <li>
+        <a class="card fp-item" href="{{ p.url | relative_url }}">
+          <time datetime="{{ p.date | date_to_xmlschema }}"><b>{{ p.date | date: '%-d' }}</b><small>{{ '일월화수목금토' | slice: wd }}</small></time>
+          <div class="fp-body">
+            <h3>{{ p.title }}</h3>
+            {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+            {%- if p.tags.size > 0 %}<div class="fp-tags">{% for t in p.tags %}<span class="post-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+          </div>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endfor %}
+  {%- endif %}
+</section>
