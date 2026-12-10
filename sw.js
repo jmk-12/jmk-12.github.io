@@ -9,8 +9,8 @@ const VERSION = '{{ site.time | date: "%s" }}';
 const CACHE = 'briefing-' + VERSION;
 const PRECACHE = [
   '/', '/briefings.html', '/life.html', '/footprints.html', '/offline.html',
-  '/assets/css/style.css', '/assets/css/refine.css',
-  '/assets/js/briefing.js', '/assets/js/totop.js', '/assets/js/pwa.js',
+  '/assets/css/style.css', '/assets/css/refine.css', '/assets/css/mobile.css',
+  '/assets/js/briefing-tools.js', '/assets/js/briefing.js', '/assets/js/totop.js', '/assets/js/pwa.js',
   '/assets/img/favicon.svg', '/assets/img/hero.svg',
   '/assets/img/cover-briefing.svg', '/assets/img/cover-weekly.svg',
   '/assets/img/app/icon-192.png'
@@ -41,9 +41,13 @@ self.addEventListener('fetch', (event) => {
 
   // 같은 사이트: 인터넷 먼저 → 실패하면 저장본 → 그래도 없으면 오프라인 안내
   if (url.origin === self.location.origin) {
+    // 페이지(HTML)는 브라우저 저장본을 건너뛰고 서버에 새 버전이 있는지 꼭 확인 (사이트를 고친 뒤 예전 화면이 남지 않게)
+    const fresh = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req);
     event.respondWith(
-      fetch(req)
+      fresh
         .then((res) => {
+          // 주소 끝 '/'가 붙는 등 서버가 주소를 바꿔 준 페이지는 그대로 넘기면 브라우저가 거부하므로 새 응답으로 감쌈
+          if (res.redirected && req.mode === 'navigate') res = new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
           if (res.ok) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
