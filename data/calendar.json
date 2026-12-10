@@ -1,0 +1,628 @@
+{
+ "updated": "2026-12-11",
+ "note": "공식 기관이 발표한 일정만 담았습니다. 시각은 한국 시간이며, 기관 사정에 따라 바뀔 수 있습니다. 국내 2027년 통계 일정은 국가데이터처가 발표하면 추가합니다.",
+ "recurring": [
+  {
+   "title": "수출입동향 (산업통상부)",
+   "when": "매월 1일 전후",
+   "desc": "우리 경제의 버팀목인 수출이 늘었는지 처음 확인하는 지표입니다."
+  },
+  {
+   "title": "국내 소비자물가동향 (국가데이터처)",
+   "when": "매월 초",
+   "desc": "장바구니 물가와 금리 결정의 출발점입니다."
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-16",
+   "time": "08:00",
+   "title": "국내 11월 고용동향",
+   "country": "KR",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "취업자 수·실업률로 우리 고용 사정을 봅니다.",
+   "source": "https://mods.go.kr/lcofNewsPln.es?mid=a60303000000"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "22:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "08:00",
+   "title": "국내 11월 산업활동동향",
+   "country": "KR",
+   "category": "경기",
+   "importance": "mid",
+   "desc": "생산·소비·투자가 늘었는지로 경기 흐름을 봅니다.",
+   "source": "https://mods.go.kr/lcofNewsPln.es?mid=a60303000000"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "08:00",
+   "title": "국내 12월 및 연간 소비자물가",
+   "country": "KR",
+   "category": "물가",
+   "importance": "high",
+   "desc": "한 해 물가가 얼마나 올랐는지 확정되는 날입니다.",
+   "source": "https://mods.go.kr/lcofNewsPln.es?mid=a60303000000"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "22:30",
+   "title": "미국 고용보고서 발표 · 12월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "22:30",
+   "title": "미국 소비자물가(CPI) 발표 · 12월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-01-14",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-01-22",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-01-28",
+   "time": "04:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-02-04",
+   "time": "22:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "22:30",
+   "title": "미국 고용보고서 발표 · 1월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "22:30",
+   "title": "미국 소비자물가(CPI) 발표 · 1월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-02-25",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-03-05",
+   "time": "22:30",
+   "title": "미국 고용보고서 발표 · 2월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-03-10",
+   "time": "22:30",
+   "title": "미국 소비자물가(CPI) 발표 · 2월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-03-18",
+   "time": "03:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-03-18",
+   "time": "22:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-03-18",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-04-02",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 3월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-04-09",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-04-13",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 3월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-04-28",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "03:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-04-29",
+   "time": "21:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-05-07",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 4월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-05-12",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 4월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-05-27",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-06-04",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 5월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "03:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "21:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 5월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-06-11",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-07-02",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 6월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-07-14",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 6월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-07-15",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-07-22",
+   "time": "21:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-07-22",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-07-29",
+   "time": "03:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-08-06",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 7월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-08-11",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 7월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-08-26",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-09-03",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 8월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-09-09",
+   "time": "21:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-09-14",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 8월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-09-16",
+   "time": "03:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-09-22",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-10-08",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 9월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-10-14",
+   "time": "21:30",
+   "title": "미국 소비자물가(CPI) 발표 · 9월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-10-15",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-10-28",
+   "time": "03:00",
+   "title": "미국 연준 전략 회의 (금리 결정 없음)",
+   "country": "US",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "이번 회의는 금리를 정하지 않고 통화정책 전략만 논의합니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-10-28",
+   "time": "21:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-10-29",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  },
+  {
+   "date": "2027-11-05",
+   "time": "21:30",
+   "title": "미국 고용보고서 발표 · 10월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-11-10",
+   "time": "22:30",
+   "title": "미국 소비자물가(CPI) 발표 · 10월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-11-18",
+   "time": "04:00",
+   "title": "미국 연준 금리 결정 (FOMC)",
+   "country": "US",
+   "category": "금리",
+   "importance": "high",
+   "desc": "세계 금리의 기준. 달러 가치와 우리 증시·환율이 크게 움직이는 날입니다.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-11-25",
+   "time": "오전",
+   "title": "한국은행 기준금리 결정 (금통위)",
+   "country": "KR",
+   "category": "금리",
+   "importance": "high",
+   "desc": "대출·예금 금리와 원화 환율에 바로 영향을 주는 결정입니다.",
+   "source": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?menuNo=200755"
+  },
+  {
+   "date": "2027-12-03",
+   "time": "22:30",
+   "title": "미국 고용보고서 발표 · 11월분",
+   "country": "US",
+   "category": "고용",
+   "importance": "mid",
+   "desc": "일자리·실업률로 미국 경기의 온도를 봅니다. 연준 금리 결정의 핵심 근거입니다.",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-12-10",
+   "time": "22:30",
+   "title": "미국 소비자물가(CPI) 발표 · 11월분",
+   "country": "US",
+   "category": "물가",
+   "importance": "high",
+   "desc": "물가가 예상보다 높으면 금리 인하 기대가 줄어 증시·환율이 흔들립니다.",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-12-16",
+   "time": "22:15",
+   "title": "유럽중앙은행(ECB) 금리 결정",
+   "country": "EU",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "유로 가치와 유럽 경기에 영향을 줍니다.",
+   "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+  },
+  {
+   "date": "2027-12-17",
+   "time": "낮",
+   "title": "일본은행 금리 결정",
+   "country": "JP",
+   "category": "금리",
+   "importance": "mid",
+   "desc": "엔화 가치(원/엔 환율)와 일본 증시에 영향을 줍니다. 발표 시각은 회의마다 다릅니다.",
+   "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+  }
+ ]
+}

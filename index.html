@@ -33,6 +33,11 @@ home: true
       <ul class="life-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
+    <div class="card cal-mini" id="cal-mini">
+      <div class="wx-head"><p class="label label-cal">다가오는 경제 일정</p><a class="muted" href="briefings.html#market">전체 보기</a></div>
+      <ul class="cal-list" id="cal-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
+    </div>
+
     <div class="card term-card" id="term-card" hidden>
       <div class="wx-head"><p class="label label-weekly">오늘의 경제 용어</p><span class="ai-badge">AI 설명</span></div>
       <div id="term-body"></div>
@@ -61,6 +66,19 @@ home: true
       <div class="spot-grid" id="spot-grid">
         <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
         <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <section class="section know" id="know" hidden>
+      <div class="section-head">
+        <div>
+          <h2>오늘 알아 둘 것</h2>
+          <p class="trust-note">오늘 뉴스 뒤에 있는 원리 하나와, 바깥세상에서 일어난 중요한 일 3가지입니다. <span class="ai-badge">AI 정리</span></p>
+        </div>
+      </div>
+      <div class="two-cards know-cards">
+        <article class="card explain-card" id="explain-card" hidden></article>
+        <article class="card world-card" id="world-card" hidden></article>
       </div>
     </section>
 
