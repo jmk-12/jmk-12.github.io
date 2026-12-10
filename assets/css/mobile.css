@@ -79,3 +79,31 @@
 .cal-recur p{margin:6px 0 0}.cal-when{font-weight:700;color:#0f766e}
 .cal-note{font-size:12.5px;margin:10px 0 0}
 .world-list .sources{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px}
+
+/* 넓은 화면 (1440px 이상, 1920×1080 모니터 기준) — 본문 폭을 넓히고 카드 칸 수를 늘림 (2026-12-11) */
+@media (min-width: 1440px) {
+  .wrap { width: min(1680px, 100% - 96px); }
+  .hero-inner { max-width: none; }
+  .home-grid { grid-template-columns: 380px minmax(0, 1fr); gap: 28px; }
+  .spot-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .alert-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .archive { grid-template-columns: 280px minmax(0, 1fr); }
+  .archive.no-nav { grid-template-columns: minmax(0, 1fr); }
+  .mk-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* 글줄이 너무 길어지지 않게 문단 폭은 제한 */
+  .item-body p, .breaking-list p, .world-list p, .explain-box p { max-width: 920px; }
+}
+
+/* 브리핑 탭 5개 (지표 추세 추가) */
+.tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .tabs { display: flex; flex-wrap: wrap; }
+  .tabs button { flex: 1 1 30%; padding: 10px 6px; font-size: 13.5px; }
+}
+
+/* 아주 넓은 화면 (2560 등) */
+@media (min-width: 2200px) {
+  .wrap { width: min(1960px, 100% - 160px); }
+  .mk-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
