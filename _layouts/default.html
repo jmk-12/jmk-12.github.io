@@ -65,6 +65,7 @@
   <script>window.BRIEFING_URL = {{ site.briefing_url | jsonify }}; window.SITE_BASE = {{ '/' | relative_url | jsonify }};</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
+  <script src="{{ '/assets/js/briefing-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/briefing.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/totop.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/pwa.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
