@@ -241,14 +241,14 @@
     if (qs) { state.q = qs; search.value = qs; }
 
     function setTab(tab, push) {
-      if (['econ', 'hr', 'weekly', 'trend'].indexOf(tab) < 0) tab = 'econ';
+      if (['econ', 'hr', 'weekly', 'trend', 'market'].indexOf(tab) < 0) tab = 'econ';
       state.tab = tab;
       document.querySelectorAll('.tabs button').forEach(function (b) {
         b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
       });
       if (push) history.replaceState(null, '', location.pathname + location.search + (tab === 'econ' ? '' : '#' + tab));
       markNav();
-      archive.classList.toggle('no-nav', tab === 'trend');
+      archive.classList.toggle('no-nav', tab === 'trend' || tab === 'market');
       search.hidden = tab === 'weekly';
       state.sel = 0;
       render();
@@ -272,6 +272,7 @@
     function render() {
       if (state.tab === 'trend') return renderTrend(state.days);
       if (state.tab === 'weekly') return renderWeekly();
+      if (state.tab === 'market' && state.list) return renderMarket();
 
       if (!state.list) {
         view.innerHTML = '<div class="card empty">불러오는 중…</div>';
@@ -279,7 +280,7 @@
         state.busy.list = true;
         return load('mode=list&limit=90', function (d) {
           state.list = d.items || [];
-          if (state.tab === 'econ' || state.tab === 'hr') render();
+          if (state.tab === 'econ' || state.tab === 'hr' || state.tab === 'market') render();
         }, fail);
       }
       var days = state.list.filter(function (d) {
@@ -428,6 +429,72 @@
       return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(word) + ' 날짜별 추이">' +
         '<path d="M0 ' + (h - 3) + ' H' + w + '" stroke="#e4e8f1" stroke-width="1"/>' +
         '<path d="' + d + '" fill="none" stroke="#2f6fde" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + hits + '</svg>';
+    }
+
+    /* 지표 추세: 최근 약 1개월 거래일 종가 + 브리핑에 기록된 아침 값 */
+    function renderMarket() {
+      dateList.innerHTML = '';
+      var latest = state.list[0];
+      var ms = (latest && latest.market) || [];
+      if (!ms.length) { view.innerHTML = '<div class="card empty">아직 시장 지표 데이터가 없습니다.</div>'; return; }
+      var html = '<div class="view-head"><div><h2>지표 추세</h2><p class="muted">최근 약 1개월 거래일 종가 · ' +
+        esc(latest.date) + ' 아침 수집' + (asofNote(ms, latest.date) ? ' · ' + esc(asofNote(ms, latest.date)) : '') + '</p></div></div>' +
+        '<div class="mk-charts">' + ms.map(function (m) {
+          var s = m.series || [];
+          var first = s.length ? s[0] : m.value, last = s.length ? s[s.length - 1] : m.value;
+          var pct = first ? Math.round((last - first) / first * 10000) / 100 : 0;
+          var dir = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+          var hi = s.length ? Math.max.apply(null, s) : m.value, lo = s.length ? Math.min.apply(null, s) : m.value;
+          return '<article class="card mk-chart ' + dir + '">' +
+            '<div class="mk-chart-head"><div><h3>' + esc(m.name) + (m.suspect ? ' ⚠️' : '') + '</h3>' +
+            '<div class="mk-chart-val">' + esc(m.unit || '') + fmtNum(m.value) + ' <span class="mk-chg">' +
+            (m.change > 0 ? '▲' : m.change < 0 ? '▼' : '–') + ' ' + (m.pct > 0 ? '+' : '') + m.pct + '% 전일</span></div></div>' +
+            '<div class="mk-chart-sum"><b class="' + dir + '">' + (pct > 0 ? '+' : '') + pct + '%</b><small>기간 등락</small></div></div>' +
+            bigChart(s, m.dates || [], m) +
+            '<div class="mk-chart-foot muted">최고 ' + esc(m.unit || '') + fmtNum(hi) + ' · 최저 ' + esc(m.unit || '') + fmtNum(lo) +
+            ' · 거래일 ' + s.length + '일</div></article>';
+        }).join('') + '</div>';
+      // 브리핑 기록: 날짜별 아침 값 (최근 14일)
+      var rows = state.list.slice(0, 14);
+      var keys = ms.map(function (m) { return m.key; });
+      html += '<div class="card mk-history"><h3>날짜별 아침 기록</h3><div class="mk-history-scroll"><table class="trend-table"><thead><tr><th>날짜</th>' +
+        ms.map(function (m) { return '<th class="num">' + esc(m.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        rows.map(function (d, i) {
+          var byKey = {}, older = {};
+          (d.market || []).forEach(function (m) { byKey[m.key] = m; });
+          ((state.list[i + 1] || {}).market || []).forEach(function (m) { older[m.key] = m; });
+          return '<tr><td>' + esc(d.date.slice(5).replace('-', '/')) + '</td>' + keys.map(function (k) {
+            var m = byKey[k], o = older[k];
+            if (!m) return '<td class="num muted">-</td>';
+            // 주말·휴장 다음 날은 직전 거래일 값이 그대로 들어옴
+            if (o && o.value === m.value && o.change === m.change)
+              return '<td class="num"><span class="mk-cell flat muted">' + fmtNum(m.value) + '<small>휴장</small></span></td>';
+            var dir = m.pct > 0 ? 'up' : m.pct < 0 ? 'down' : 'flat';
+            return '<td class="num"><span class="mk-cell ' + dir + '">' + fmtNum(m.value) + '<small>' + (m.pct > 0 ? '+' : '') + m.pct + '%</small></span></td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div><p class="muted" style="margin:8px 0 0">아침 7시에 받은 값입니다. 주말·휴장일 다음 날에는 직전 거래일 값이 그대로 보입니다.</p></div>';
+      view.innerHTML = html;
+      bindTips(view);
+    }
+
+    function bigChart(series, dates, m) {
+      var n = series.length;
+      if (n < 2) return '<div class="empty">추이를 그릴 데이터가 부족합니다.</div>';
+      var w = 600, h = 170, pt = 12, pb = 12;
+      var mn = Math.min.apply(null, series), mx = Math.max.apply(null, series), sp = (mx - mn) || 1;
+      var x = function (i) { return (i / (n - 1)) * w; };
+      var y = function (v) { return pt + (1 - (v - mn) / sp) * (h - pt - pb); };
+      var line = series.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
+      var area = line + ' L' + w + ' ' + h + ' L0 ' + h + ' Z';
+      var hits = series.map(function (v, i) {
+        return '<rect x="' + Math.max(0, x(i) - w / n / 2).toFixed(1) + '" y="0" width="' + (w / n).toFixed(1) + '" height="' + h +
+          '" fill="transparent" data-tip="' + esc((dates[i] ? dates[i] + ' · ' : '') + (m.unit || '') + fmtNum(v)) + '"></rect>';
+      }).join('');
+      return '<svg class="mk-big" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="' + esc(m.name) + ' 최근 추이">' +
+        '<path class="grid" d="M0 ' + y(mx).toFixed(1) + ' H' + w + ' M0 ' + y(mn).toFixed(1) + ' H' + w + '"/>' +
+        '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' +
+        '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y(series[n - 1]).toFixed(1) + '" r="4"/>' + hits + '</svg>' +
+        (dates.length ? '<div class="mk-axis muted"><span>' + esc(dates[0]) + '</span><span>' + esc(dates[dates.length - 1]) + '</span></div>' : '');
     }
 
     function bindTips(root) {
@@ -700,16 +767,26 @@
   }
   function marketStrip(list, date) {
     return '<section class="market card" aria-label="시장 지표">' +
-      '<div class="market-head"><span class="label">시장 지표</span><span class="muted">' + esc(date) + ' 아침 수집 · 전일 종가 기준</span></div>' +
+      '<div class="market-head"><span class="label">시장 지표</span><span class="muted">' + esc(date) + ' 아침 수집 · ' +
+        esc(asofNote(list, date) || '전일 종가 기준') + '</span></div>' +
       '<div class="market-grid">' + list.map(function (m) {
         var dir = m.change > 0 ? 'up' : m.change < 0 ? 'down' : 'flat';
         var arrow = dir === 'up' ? '▲' : dir === 'down' ? '▼' : '–';
         return '<div class="mk ' + dir + '">' +
-          '<div class="mk-top"><span class="mk-name">' + esc(m.name) + '</span>' + mkSpark(m.series || [], dir) + '</div>' +
+          '<div class="mk-top"><span class="mk-name">' + esc(m.name) + (m.suspect ? ' <span title="등락폭이 비정상적으로 커서 확인이 필요한 값">⚠️</span>' : '') + '</span>' + mkSpark(m.series || [], dir) + '</div>' +
           '<div class="mk-val">' + esc(m.unit || '') + fmtNum(m.value) + '</div>' +
           '<div class="mk-chg">' + arrow + ' ' + fmtNum(Math.abs(m.change)) + ' <span>(' + (m.pct > 0 ? '+' : '') + m.pct + '%)</span></div>' +
           '</div>';
       }).join('') + '</div></section>';
+  }
+  // 코스피 시세가 브리핑 전날보다 오래됐으면(주말·휴장) 'M/D 종가 기준 (휴장)'
+  function asofNote(list, date) {
+    var k = (list || []).filter(function (m) { return m.key === 'kospi'; })[0];
+    if (!k || !k.asof || !date) return '';
+    var p = date.split('-').map(Number), prev = new Date(Date.UTC(p[0], p[1] - 1, p[2]) - 864e5).toISOString().slice(0, 10);
+    if (k.asof >= prev) return '';
+    var a = k.asof.split('-').map(Number);
+    return '국내 증시 ' + a[1] + '/' + a[2] + ' 종가 기준 (휴장)';
   }
   function mkSpark(series, dir) {
     if (!series || series.length < 3) return '';
