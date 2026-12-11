@@ -211,7 +211,7 @@
       var hasEx = !!(d.explain && d.explain.question), hasWd = !!(d.world && d.world.items && d.world.items.length);
       if (hasEx) { $('#explain-card').innerHTML = explainHtml(d.explain); $('#explain-card').hidden = false; }
       if (hasWd) { $('#world-card').innerHTML = worldHtml(d.world); $('#world-card').hidden = false; }
-      $('#know').hidden = !(hasEx || hasWd);
+      $('#know').hidden = !(hasEx || hasWd || (d.terms && d.terms.length));
       externalLinks($('#know'));
 
       var wk = d.weekly;
