@@ -28,61 +28,20 @@ home: true
       <ul class="wx-days"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
-    <div class="card life-mini" id="life-mini">
-      <div class="wx-head"><p class="label label-life">생활 일정</p><a class="muted" href="life.html#tax">전체 보기</a></div>
-      <ul class="life-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
-    </div>
-
     <div class="card cal-mini" id="cal-mini">
       <div class="wx-head"><p class="label label-cal">다가오는 경제 일정</p><a class="muted" href="briefings.html#market">전체 보기</a></div>
       <ul class="cal-list" id="cal-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
 
-    <div class="card term-card" id="term-card" hidden>
-      <div class="wx-head"><p class="label label-weekly">오늘의 경제 용어</p><span class="ai-badge">AI 설명</span></div>
-      <div id="term-body"></div>
+    <div class="card life-mini" id="life-mini">
+      <div class="wx-head"><p class="label label-life">생활 일정</p><a class="muted" href="life.html#tax">전체 보기</a></div>
+      <ul class="life-mini-list"><li class="skeleton"></li><li class="skeleton"></li></ul>
     </div>
   </aside>
 
   <main class="main">
 
-    <section class="card breaking" id="breaking" aria-labelledby="breaking-title">
-      <div class="breaking-head">
-        <h2 id="breaking-title"><span class="live-dot" aria-hidden="true"></span>속보 요약</h2>
-        <span class="muted" id="breaking-updated">매시간 갱신</span>
-      </div>
-      <ol class="breaking-list" id="breaking-list"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ol>
-      <p class="breaking-note">여러 언론사의 속보 제목을 묶어 요약했습니다. 자세한 내용은 언론사 이름을 눌러 원문에서 확인하세요.</p>
-    </section>
-
-    <section id="spotlight" class="section">
-      <div class="section-head">
-        <div>
-          <h2>오늘 새로 뜬 이슈</h2>
-          <p class="trust-note">오늘 브리핑에서 지난주보다 많이 나온 키워드부터 보여 줍니다. 기사는 <b>공신력 있는 언론사·공공기관</b> 것만 골랐습니다. <span id="spot-updated"></span></p>
-        </div>
-        <a class="muted" href="briefings.html#trend">키워드 추이</a>
-      </div>
-      <div class="spot-grid" id="spot-grid">
-        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-      </div>
-    </section>
-
-    <section class="section know" id="know" hidden>
-      <div class="section-head">
-        <div>
-          <h2>오늘 알아 둘 것</h2>
-          <p class="trust-note">오늘 뉴스 뒤에 있는 원리 하나와, 바깥세상에서 일어난 중요한 일 3가지입니다. <span class="ai-badge">AI 정리</span></p>
-        </div>
-      </div>
-      <div class="two-cards know-cards">
-        <article class="card explain-card" id="explain-card" hidden></article>
-        <article class="card world-card" id="world-card" hidden></article>
-      </div>
-    </section>
-
-    <div class="two-cards">
+    <div class="two-cards" id="today-brief">
       <div class="card brief-card" id="home-brief">
         <div class="brief-top">
           <div>
@@ -110,7 +69,47 @@ home: true
       </div>
     </div>
 
-    <section class="section">
+    <section class="section know" id="know" hidden>
+      <div class="section-head">
+        <div>
+          <h2>오늘 알아 둘 것</h2>
+          <p class="trust-note">오늘 뉴스 뒤에 있는 원리 하나와, 바깥세상에서 일어난 중요한 일 3가지입니다. <span class="ai-badge">AI 정리</span></p>
+        </div>
+      </div>
+      <div class="two-cards know-cards">
+        <article class="card explain-card" id="explain-card" hidden></article>
+        <article class="card world-card" id="world-card" hidden></article>
+      </div>
+      <div class="card term-card know-term" id="term-card" hidden>
+        <div class="wx-head"><p class="label label-weekly">오늘의 경제 용어</p><span class="ai-badge">AI 설명</span></div>
+        <div id="term-body"></div>
+      </div>
+    </section>
+
+    <section class="card breaking" id="breaking" aria-labelledby="breaking-title">
+      <div class="breaking-head">
+        <h2 id="breaking-title"><span class="live-dot" aria-hidden="true"></span>속보 요약</h2>
+        <span class="muted" id="breaking-updated">매시간 갱신</span>
+      </div>
+      <ol class="breaking-list" id="breaking-list"><li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li></ol>
+      <p class="breaking-note">여러 언론사의 속보 제목을 묶어 요약했습니다. 자세한 내용은 언론사 이름을 눌러 원문에서 확인하세요.</p>
+    </section>
+
+    <section id="spotlight" class="section">
+      <div class="section-head">
+        <div>
+          <h2>오늘 새로 뜬 이슈</h2>
+          <p class="trust-note">오늘 브리핑에서 지난주보다 많이 나온 키워드부터 보여 줍니다. 기사는 <b>공신력 있는 언론사·공공기관</b> 것만 골랐습니다. <span id="spot-updated"></span></p>
+        </div>
+        <a class="muted" href="briefings.html#trend">키워드 추이</a>
+      </div>
+      <div class="spot-grid" id="spot-grid">
+        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="card spot-card"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="alerts-sec">
       <div class="section-head">
         <div>
           <h2>바뀌는 제도 · 생활 안전 알림</h2>

@@ -113,3 +113,22 @@
   .prose { max-width: 1280px; }
   .mk-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* 홈 화면 배치 (2026-12-11 재정리)
+   큰 화면: 왼쪽 = 날씨(오늘·이번 주) → 경제 일정 → 생활 일정
+            오른쪽 = 오늘의 브리핑(경제·HR) → 오늘 알아 둘 것(왜?·세계·용어) → 속보 → 새로 뜬 이슈 → 생활 알림 → 주간 요약
+   휴대폰·태블릿: 날씨 두 개를 붙이고, 같은 주제끼리 이어지게 한 줄로 */
+.know-term { margin-top: 20px; }
+@media (max-width: 1024px) {
+  .home-grid > .main { display: contents; }
+  .home-grid > .side > .wx-today { order: 1; }
+  .home-grid > .side > .wx-week { order: 2; }
+  .home-grid > .main > #today-brief { order: 3; }
+  .home-grid > .main > #know { order: 4; }
+  .home-grid > .main > #breaking { order: 5; }
+  .home-grid > .main > #spotlight { order: 6; }
+  .home-grid > .side > .cal-mini { order: 7; }
+  .home-grid > .side > .life-mini { order: 8; }
+  .home-grid > .main > #alerts-sec { order: 9; }
+  .home-grid > .main > #weekly-banner { order: 10; }
+}
