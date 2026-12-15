@@ -114,21 +114,30 @@
   .mk-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* 홈 화면 배치 (2026-12-11 재정리)
+/* 홈 화면 배치 (2026-12-16 사용자 지정 순서)
    큰 화면: 왼쪽 = 날씨(오늘·이번 주) → 경제 일정 → 생활 일정
             오른쪽 = 오늘의 브리핑(경제·HR) → 오늘 알아 둘 것(왜?·세계·용어) → 속보 → 새로 뜬 이슈 → 생활 알림 → 주간 요약
-   휴대폰·태블릿: 날씨 두 개를 붙이고, 같은 주제끼리 이어지게 한 줄로 */
+   휴대폰·태블릿 (한 줄): 오늘 날씨 → 이번 주 날씨 → 속보 → 경제 브리핑 → 경제 용어 → 새로 뜬 이슈
+     → 오늘 알아 둘 것("왜?") → 경제 일정 → 세계 뉴스 → 생활 일정 → 생활 알림 → HR 동향 → 주간 요약
+   묶음(경제+HR, 왜?+세계+용어)은 휴대폰에서 풀어서 카드마다 따로 순서를 줍니다. */
 .know-term { margin-top: 20px; }
 @media (max-width: 1024px) {
   .home-grid > .main { display: contents; }
+  .home-grid > .main > #today-brief { display: contents; }
+  .home-grid > .main > #know:not([hidden]) { display: contents; }
+  #know > .know-cards { display: contents; }
   .home-grid > .side > .wx-today { order: 1; }
   .home-grid > .side > .wx-week { order: 2; }
-  .home-grid > .main > #today-brief { order: 3; }
-  .home-grid > .main > #know { order: 4; }
-  .home-grid > .main > #breaking { order: 5; }
+  .home-grid > .main > #breaking { order: 3; }
+  #home-brief { order: 4; }
+  #term-card { order: 5; margin-top: 0; }
   .home-grid > .main > #spotlight { order: 6; }
-  .home-grid > .side > .cal-mini { order: 7; }
-  .home-grid > .side > .life-mini { order: 8; }
-  .home-grid > .main > #alerts-sec { order: 9; }
-  .home-grid > .main > #weekly-banner { order: 10; }
+  #know > .section-head { order: 7; margin-bottom: -8px; }
+  #explain-card { order: 7; }
+  .home-grid > .side > .cal-mini { order: 8; }
+  #world-card { order: 9; }
+  .home-grid > .side > .life-mini { order: 10; }
+  .home-grid > .main > #alerts-sec { order: 11; }
+  #today-brief > .hr-card { order: 12; }
+  .home-grid > .main > #weekly-banner { order: 13; }
 }
